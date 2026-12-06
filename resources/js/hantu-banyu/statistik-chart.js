@@ -67,9 +67,8 @@ window.addEventListener('load', function() {
     if (el) el.style.display = empty ? 'flex' : 'none';
   }
 
-  // Elemen-elemen di bawah tidak selalu ada (mis. grafik kecamatan tidak
-  // dirender untuk akun kelurahan), jadi semua helper ini menoleransi
-  // elemen yang tidak ditemukan.
+  // Elemen-elemen di bawah tidak selalu ada di setiap halaman, jadi semua
+  // helper ini menoleransi elemen yang tidak ditemukan.
   function isiBulan(id) {
     var sel = document.getElementById(id);
     if (!sel) return;
@@ -240,7 +239,7 @@ window.addEventListener('load', function() {
     toggleNoData('nodataJenis', sum(data) === 0);
   }
 
-  // ---------- Kecamatan (tidak selalu ada, mis. akun kelurahan) ----------
+  // ---------- Kecamatan (tidak selalu ada) ----------
   var renderKec = function() {};
   var kanvasKec = document.getElementById('chartKecamatan');
 

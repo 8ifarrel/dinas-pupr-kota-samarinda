@@ -19,7 +19,4 @@ return [
   // Kata sandi untuk akun super admin.
   'password_super_admin' => env('SEEDER_PASSWORD_SUPER_ADMIN'),
 
-  // Kata sandi untuk akun operator kelurahan.
-  'password_kelurahan' => env('SEEDER_PASSWORD_KELURAHAN'),
-
 ];

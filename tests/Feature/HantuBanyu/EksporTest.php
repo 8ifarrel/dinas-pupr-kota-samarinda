@@ -71,7 +71,7 @@ class EksporTest extends HantuBanyuTestCase
 
   public function test_pdf_bukti_pengaduan(): void
   {
-    $this->sebagaiKelurahan();
+    $this->sebagaiPublik();
     $url = URL::temporarySignedRoute('guest.hantu-banyu.pengaduan.pdf', now()->addMinutes(15), ['kode' => 'HB-2026-0007']);
     $this->rekamPdf('pdf-bukti-pengaduan', $this->get($url, ['referer' => 'http://localhost/asal']));
   }

@@ -55,43 +55,7 @@
 
     <div class="ms-auto lg:ms-0 flex lg:order-2 items-center gap-2 lg:gap-3 rtl:space-x-reverse">
       
-                    <div class="relative">
-          <button data-dropdown-toggle="dropdownAkunSaya" data-dropdown-placement="bottom-end" type="button"
-            class="self-center inline-flex items-center gap-2 text-brand-blue bg-white font-semibold rounded-xl text-sm px-3 py-2 lg:px-4 lg:py-2 shadow focus:outline-none focus:ring-4 focus:ring-yellow-300">
-            <i class="fa-solid fa-circle-user"></i>
-            <span class="hidden sm:inline">Akun Saya</span>
-            <svg class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
-            </svg>
-          </button>
-          <div id="dropdownAkunSaya"
-            class="z-50 hidden bg-white text-gray-700 divide-y divide-gray-100 rounded-lg shadow-lg border w-60">
-            <div class="px-4 py-3">
-              <p class="text-sm font-semibold text-gray-900 truncate">
-                Super Admin
-              </p>
-              <p class="text-xs text-gray-500 truncate">
-                Super Admin
-              </p>
-            </div>
-            <ul class="py-1 text-sm">
-                              
-                <li>
-                  <a href="http://localhost/e-panel/hantu-banyu" class="block px-4 py-2 hover:bg-gray-100">
-                    Buka E-Panel
-                  </a>
-                </li>
-                            <li>
-                <form method="POST" action="http://localhost/hantu-banyu/logout">
-                  <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                  <button type="submit" class="w-full text-left block px-4 py-2 text-red-600 hover:bg-gray-100">
-                    Logout
-                  </button>
-                </form>
-              </li>
-            </ul>
-          </div>
-        </div>
-            <a type="button" href="http://localhost"
+                  <a type="button" href="http://localhost"
         class="self-center text-brand-blue bg-brand-yellow focus:ring-4 focus:outline-none focus:ring-yellow-300 font-semibold rounded-xl text-sm px-3 py-2 lg:px-4 lg:py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
         Portal
       </a>
@@ -603,22 +567,6 @@
                     </div>
 
                     <div>
-                      <label for="pelapor_filter" class="block font-medium text-gray-700 mb-1">
-                        Pelapor
-                      </label>
-                      <select id="pelapor_filter" name="pelapor_filter"
-                        class="block w-full pl-3 pr-10 py-3 border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md shadow-sm text-base">
-                        <option value="" >Semua Pelapor</option>
-                        <option value="kelurahan" >
-                          Operator Kelurahan
-                        </option>
-                        <option value="admin" selected>
-                          Admin UPTD PSDI
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
                       <span class="block font-medium text-gray-700 mb-1">Tanggal Pengaduan</span>
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -787,10 +735,6 @@
                       class="px-1.5 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Jenis
                     </th>
-                    <th scope="col"
-                      class="px-1.5 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Pelapor
-                    </th>
                     <th scope="col" class="relative pl-1.5 pr-3 py-2 w-px whitespace-nowrap">
                       <span class="sr-only">Detail</span>
                     </th>
@@ -850,18 +794,206 @@
                           
                         </span>
                       </td>
+                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0001"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
+                          <span>Lihat Detail & Foto</span>
+                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                              clip-rule="evenodd"></path>
+                          </svg>
+                        </a>
+                      </td>
+                    </tr>
+                                      <tr class="hover:bg-gray-50">
+                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
+                        <div class="text-sm font-medium text-gray-900">HB-2026-0002</div>
+                      </td>
                       <td class="px-1.5 py-2">
-                        
+                        <div class="text-sm text-gray-900">
+                          Jalan Juanda
+                          <br>
+                          <a href="https://maps.google.com/?q=-0.4613000,117.1321000"
+                            target="_blank" rel="noopener noreferrer"
+                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                          </a>
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          21 September 2026<br>
+                          (04.53 WITA)
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
                         <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          bg-blue-100 text-blue-800
+                          
+                          
+                          
+                          
+                          ">
+                          
+                          Diterima
+                          
+                          
+                          
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          
+                          bg-teal-100 text-teal-800
+                          ">
+                          
+                          
+                          Biasa
+                          
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0001"
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0002"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
+                          <span>Lihat Detail & Foto</span>
+                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                              clip-rule="evenodd"></path>
+                          </svg>
+                        </a>
+                      </td>
+                    </tr>
+                                      <tr class="hover:bg-gray-50">
+                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
+                        <div class="text-sm font-medium text-gray-900">HB-2026-0003</div>
+                      </td>
+                      <td class="px-1.5 py-2">
+                        <div class="text-sm text-gray-900">
+                          Jalan Antasari
+                          <br>
+                          <a href="https://maps.google.com/?q=-0.4626000,117.1342000"
+                            target="_blank" rel="noopener noreferrer"
+                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                          </a>
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          11 September 2026<br>
+                          (23.46 WITA)
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          
+                          bg-pink-100 text-pink-800
+                          
+                          
+                          
+                          ">
+                          
+                          
+                          Menunggu Survei
+                          
+                          
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          
+                          
+                          bg-blue-100 text-blue-800">
+                          
+                          
+                          
+                          Rutin
+                        </span>
+                      </td>
+                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0003"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
+                          <span>Lihat Detail & Foto</span>
+                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                              clip-rule="evenodd"></path>
+                          </svg>
+                        </a>
+                      </td>
+                    </tr>
+                                      <tr class="hover:bg-gray-50">
+                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
+                        <div class="text-sm font-medium text-gray-900">HB-2026-0004</div>
+                      </td>
+                      <td class="px-1.5 py-2">
+                        <div class="text-sm text-gray-900">
+                          Jalan Siradj Salman
+                          <br>
+                          <a href="https://maps.google.com/?q=-0.4639000,117.1363000"
+                            target="_blank" rel="noopener noreferrer"
+                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                          </a>
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          02 September 2026<br>
+                          (18.39 WITA)
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          
+                          
+                          bg-purple-100 text-purple-800
+                          
+                          
+                          ">
+                          
+                          
+                          
+                          Sudah Disurvei
+                          
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          bg-red-100 text-red-800
+                          
+                          ">
+                          
+                          Darurat
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0004"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
                           <span>Lihat Detail & Foto</span>
                           <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
@@ -926,18 +1058,206 @@
                           
                         </span>
                       </td>
+                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0005"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
+                          <span>Lihat Detail & Foto</span>
+                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                              clip-rule="evenodd"></path>
+                          </svg>
+                        </a>
+                      </td>
+                    </tr>
+                                      <tr class="hover:bg-gray-50">
+                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
+                        <div class="text-sm font-medium text-gray-900">HB-2026-0006</div>
+                      </td>
                       <td class="px-1.5 py-2">
-                        
+                        <div class="text-sm text-gray-900">
+                          Jalan Gatot Subroto
+                          <br>
+                          <a href="https://maps.google.com/?q=-0.4665000,117.1405000"
+                            target="_blank" rel="noopener noreferrer"
+                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                          </a>
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          16 Agustus 2026<br>
+                          (08.25 WITA)
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
                         <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          
+                          
+                          
+                          bg-orange-100 text-orange-800
+                          
+                          ">
+                          
+                          
+                          
+                          
+                          Menunggu Jadwal
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          
+                          
+                          bg-blue-100 text-blue-800">
+                          
+                          
+                          
+                          Rutin
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0005"
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0006"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
+                          <span>Lihat Detail & Foto</span>
+                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                              clip-rule="evenodd"></path>
+                          </svg>
+                        </a>
+                      </td>
+                    </tr>
+                                      <tr class="hover:bg-gray-50">
+                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
+                        <div class="text-sm font-medium text-gray-900">HB-2026-0007</div>
+                      </td>
+                      <td class="px-1.5 py-2">
+                        <div class="text-sm text-gray-900">
+                          Jalan Dr. Soetomo
+                          <br>
+                          <a href="https://maps.google.com/?q=-0.4678000,117.1426000"
+                            target="_blank" rel="noopener noreferrer"
+                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                          </a>
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          07 Agustus 2026<br>
+                          (03.18 WITA)
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          
+                          
+                          
+                          
+                          
+                          bg-green-100 text-green-800">
+                          
+                          
+                          
+                          
+                          
+                          
+                          Selesai
+                        </span>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          
+                          bg-red-100 text-red-800
+                          
+                          ">
+                          
+                          Darurat
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0007"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
+                          <span>Lihat Detail & Foto</span>
+                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                              clip-rule="evenodd"></path>
+                          </svg>
+                        </a>
+                      </td>
+                    </tr>
+                                      <tr class="hover:bg-gray-50">
+                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
+                        <div class="text-sm font-medium text-gray-900">HB-2026-0008</div>
+                      </td>
+                      <td class="px-1.5 py-2">
+                        <div class="text-sm text-gray-900">
+                          Jalan Agus Salim
+                          <br>
+                          <a href="https://maps.google.com/?q=-0.4691000,117.1447000"
+                            target="_blank" rel="noopener noreferrer"
+                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                          </a>
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          28 Juli 2026<br>
+                          (22.11 WITA)
+                        </div>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          bg-yellow-100 text-yellow-800
+                          
+                          
+                          
+                          
+                          
+                          ">
+                          Pending
+                          
+                          
+                          
+                          
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="px-1.5 py-2 whitespace-nowrap">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                          bg-gray-100 text-gray-800
+                          
+                          
+                          ">
+                          Belum Diklasifikasi
+                          
+                          
+                          
+                        </span>
+                      </td>
+                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0008"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
                           <span>Lihat Detail & Foto</span>
                           <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
@@ -1002,16 +1322,6 @@
                           Rutin
                         </span>
                       </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
                         <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0009"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
@@ -1027,13 +1337,13 @@
                     </tr>
                                       <tr class="hover:bg-gray-50">
                       <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
-                        <div class="text-sm font-medium text-gray-900">HB-2026-0013</div>
+                        <div class="text-sm font-medium text-gray-900">HB-2026-0010</div>
                       </td>
                       <td class="px-1.5 py-2">
                         <div class="text-sm text-gray-900">
-                          Jalan Suryanata
+                          Jalan Cendana
                           <br>
-                          <a href="https://maps.google.com/?q=-0.4756000,117.1363000"
+                          <a href="https://maps.google.com/?q=-0.4717000,117.1300000"
                             target="_blank" rel="noopener noreferrer"
                             class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
                             Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
@@ -1042,160 +1352,8 @@
                       </td>
                       <td class="px-1.5 py-2 whitespace-nowrap">
                         <div class="text-sm text-gray-500">
-                          13 Juni 2026<br>
-                          (21.36 WITA)
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
-                          
-                          
-                          
-                          
-                          bg-indigo-100 text-indigo-800
-                          ">
-                          
-                          
-                          
-                          
-                          
-                          Sedang Dikerjakan
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
-                          bg-red-100 text-red-800
-                          
-                          ">
-                          
-                          Darurat
-                          
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
-                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0013"
-                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
-                          <span>Lihat Detail & Foto</span>
-                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd"
-                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                              clip-rule="evenodd"></path>
-                          </svg>
-                        </a>
-                      </td>
-                    </tr>
-                                      <tr class="hover:bg-gray-50">
-                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
-                        <div class="text-sm font-medium text-gray-900">HB-2026-0017</div>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        <div class="text-sm text-gray-900">
-                          Jalan Juanda Gg. 16
-                          <br>
-                          <a href="https://maps.google.com/?q=-0.4808000,117.1447000"
-                            target="_blank" rel="noopener noreferrer"
-                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                          </a>
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <div class="text-sm text-gray-500">
-                          09 Mei 2026<br>
-                          (01.08 WITA)
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
-                          
-                          bg-pink-100 text-pink-800
-                          
-                          
-                          
-                          ">
-                          
-                          
-                          Menunggu Survei
-                          
-                          
-                          
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
-                          
-                          bg-teal-100 text-teal-800
-                          ">
-                          
-                          
-                          Biasa
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
-                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0017"
-                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
-                          <span>Lihat Detail & Foto</span>
-                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd"
-                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                              clip-rule="evenodd"></path>
-                          </svg>
-                        </a>
-                      </td>
-                    </tr>
-                                      <tr class="hover:bg-gray-50">
-                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
-                        <div class="text-sm font-medium text-gray-900">HB-2026-0021</div>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        <div class="text-sm text-gray-900">
-                          Jalan Gatot Subroto Gg. 20
-                          <br>
-                          <a href="https://maps.google.com/?q=-0.4860000,117.1342000"
-                            target="_blank" rel="noopener noreferrer"
-                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                          </a>
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <div class="text-sm text-gray-500">
-                          03 April 2026<br>
-                          (05.40 WITA)
+                          10 Juli 2026<br>
+                          (12.57 WITA)
                         </div>
                       </td>
                       <td class="px-1.5 py-2 whitespace-nowrap">
@@ -1221,82 +1379,6 @@
                         <span
                           class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
                           
-                          
-                          
-                          bg-blue-100 text-blue-800">
-                          
-                          
-                          
-                          Rutin
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
-                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0021"
-                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
-                          <span>Lihat Detail & Foto</span>
-                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd"
-                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                              clip-rule="evenodd"></path>
-                          </svg>
-                        </a>
-                      </td>
-                    </tr>
-                                      <tr class="hover:bg-gray-50">
-                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
-                        <div class="text-sm font-medium text-gray-900">HB-2026-0025</div>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        <div class="text-sm text-gray-900">
-                          Jalan Cendana Gg. 24
-                          <br>
-                          <a href="https://maps.google.com/?q=-0.4912000,117.1426000"
-                            target="_blank" rel="noopener noreferrer"
-                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                          </a>
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <div class="text-sm text-gray-500">
-                          26 Februari 2026<br>
-                          (09.12 WITA)
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
-                          
-                          
-                          bg-purple-100 text-purple-800
-                          
-                          
-                          ">
-                          
-                          
-                          
-                          Sudah Disurvei
-                          
-                          
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
                           bg-red-100 text-red-800
                           
                           ">
@@ -1306,170 +1388,8 @@
                           
                         </span>
                       </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0025"
-                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
-                          <span>Lihat Detail & Foto</span>
-                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd"
-                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                              clip-rule="evenodd"></path>
-                          </svg>
-                        </a>
-                      </td>
-                    </tr>
-                                      <tr class="hover:bg-gray-50">
-                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
-                        <div class="text-sm font-medium text-gray-900">HB-2026-0029</div>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        <div class="text-sm text-gray-900">
-                          Jalan Merdeka Gg. 28
-                          <br>
-                          <a href="https://maps.google.com/?q=-0.4964000,117.1321000"
-                            target="_blank" rel="noopener noreferrer"
-                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                          </a>
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <div class="text-sm text-gray-500">
-                          20 Januari 2026<br>
-                          (13.44 WITA)
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          bg-yellow-100 text-yellow-800
-                          
-                          
-                          
-                          
-                          
-                          ">
-                          Pending
-                          
-                          
-                          
-                          
-                          
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          bg-gray-100 text-gray-800
-                          
-                          
-                          ">
-                          Belum Diklasifikasi
-                          
-                          
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
-                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0029"
-                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
-                          <span>Lihat Detail & Foto</span>
-                          <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd"
-                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                              clip-rule="evenodd"></path>
-                          </svg>
-                        </a>
-                      </td>
-                    </tr>
-                                      <tr class="hover:bg-gray-50">
-                      <td class="pl-3 pr-1.5 py-2 whitespace-nowrap text-center">
-                        <div class="text-sm font-medium text-gray-900">HB-2025-0033</div>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        <div class="text-sm text-gray-900">
-                          Jalan Antasari Gg. 32
-                          <br>
-                          <a href="https://maps.google.com/?q=-0.5016000,117.1405000"
-                            target="_blank" rel="noopener noreferrer"
-                            class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                            Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                          </a>
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <div class="text-sm text-gray-500">
-                          15 Desember 2025<br>
-                          (17.16 WITA)
-                        </div>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
-                          
-                          
-                          
-                          bg-orange-100 text-orange-800
-                          
-                          ">
-                          
-                          
-                          
-                          
-                          Menunggu Jadwal
-                          
-                          
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2 whitespace-nowrap">
-                        <span
-                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                          
-                          
-                          
-                          bg-blue-100 text-blue-800">
-                          
-                          
-                          
-                          Rutin
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
-                      <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
-                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2025-0033"
+                        <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0010"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
                           <span>Lihat Detail & Foto</span>
                           <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
@@ -1549,12 +1469,6 @@
                             
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             30 September 2026<br>
@@ -1573,6 +1487,276 @@
 
                         <div class="flex justify-end items-center mt-3">
                           <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0001"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
+                            <span>Lihat Detail & Foto</span>
+                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd"></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                                  <div class="border-b">
+                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
+                      <div class="flex flex-col items-start">
+                        <span class="font-medium text-gray-900">HB-2026-0002</span>
+                        <span class="text-sm text-gray-600 truncate">Jalan Juanda</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="inline-block w-3 h-3 rounded-full 
+                          
+                          bg-blue-500
+                          
+                          
+                          
+                          
+                          ">
+                        </span>
+                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
+                          viewBox="0 0 20 20">
+                          <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </button>
+                    <div class="accordion-content hidden px-4 pb-3 pt-0">
+                      <div class="space-y-3 text-sm">
+                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            text-blue-800
+                            
+                            
+                            
+                            
+                            ">
+                            
+                            Diterima
+                            
+                            
+                            
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            
+                            text-teal-800
+                            ">
+                            
+                            
+                            Biasa
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
+                          <dd>
+                            21 September 2026<br>
+                            (04.53 WITA)
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
+                          <dd>
+                            <a href="https://maps.google.com/?q=-0.4613000,117.1321000"
+                              target="_blank" rel="noopener noreferrer"
+                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                            </a>
+                          </dd>
+                        </dl>
+
+                        <div class="flex justify-end items-center mt-3">
+                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0002"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
+                            <span>Lihat Detail & Foto</span>
+                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd"></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                                  <div class="border-b">
+                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
+                      <div class="flex flex-col items-start">
+                        <span class="font-medium text-gray-900">HB-2026-0003</span>
+                        <span class="text-sm text-gray-600 truncate">Jalan Antasari</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="inline-block w-3 h-3 rounded-full 
+                          
+                          
+                          bg-pink-500
+                          
+                          
+                          
+                          ">
+                        </span>
+                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
+                          viewBox="0 0 20 20">
+                          <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </button>
+                    <div class="accordion-content hidden px-4 pb-3 pt-0">
+                      <div class="space-y-3 text-sm">
+                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            
+                            text-pink-800
+                            
+                            
+                            
+                            ">
+                            
+                            
+                            Menunggu Survei
+                            
+                            
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            
+                            
+                            text-blue-800">
+                            
+                            
+                            
+                            Rutin
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
+                          <dd>
+                            11 September 2026<br>
+                            (23.46 WITA)
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
+                          <dd>
+                            <a href="https://maps.google.com/?q=-0.4626000,117.1342000"
+                              target="_blank" rel="noopener noreferrer"
+                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                            </a>
+                          </dd>
+                        </dl>
+
+                        <div class="flex justify-end items-center mt-3">
+                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0003"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
+                            <span>Lihat Detail & Foto</span>
+                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd"></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                                  <div class="border-b">
+                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
+                      <div class="flex flex-col items-start">
+                        <span class="font-medium text-gray-900">HB-2026-0004</span>
+                        <span class="text-sm text-gray-600 truncate">Jalan Siradj Salman</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="inline-block w-3 h-3 rounded-full 
+                          
+                          
+                          
+                          bg-purple-500
+                          
+                          
+                          ">
+                        </span>
+                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
+                          viewBox="0 0 20 20">
+                          <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </button>
+                    <div class="accordion-content hidden px-4 pb-3 pt-0">
+                      <div class="space-y-3 text-sm">
+                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            
+                            
+                            text-purple-800
+                            
+                            
+                            ">
+                            
+                            
+                            
+                            Sudah Disurvei
+                            
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            text-red-800
+                            
+                            ">
+                            
+                            Darurat
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
+                          <dd>
+                            02 September 2026<br>
+                            (18.39 WITA)
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
+                          <dd>
+                            <a href="https://maps.google.com/?q=-0.4639000,117.1363000"
+                              target="_blank" rel="noopener noreferrer"
+                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                            </a>
+                          </dd>
+                        </dl>
+
+                        <div class="flex justify-end items-center mt-3">
+                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0004"
                             class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
                             <span>Lihat Detail & Foto</span>
                             <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -1645,12 +1829,6 @@
                             
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             24 Agustus 2026<br>
@@ -1669,6 +1847,276 @@
 
                         <div class="flex justify-end items-center mt-3">
                           <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0005"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
+                            <span>Lihat Detail & Foto</span>
+                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd"></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                                  <div class="border-b">
+                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
+                      <div class="flex flex-col items-start">
+                        <span class="font-medium text-gray-900">HB-2026-0006</span>
+                        <span class="text-sm text-gray-600 truncate">Jalan Gatot Subroto</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="inline-block w-3 h-3 rounded-full 
+                          
+                          
+                          
+                          
+                          bg-orange-500
+                          
+                          ">
+                        </span>
+                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
+                          viewBox="0 0 20 20">
+                          <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </button>
+                    <div class="accordion-content hidden px-4 pb-3 pt-0">
+                      <div class="space-y-3 text-sm">
+                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            
+                            
+                            
+                            text-orange-800
+                            
+                            ">
+                            
+                            
+                            
+                            
+                            Menunggu Jadwal
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            
+                            
+                            text-blue-800">
+                            
+                            
+                            
+                            Rutin
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
+                          <dd>
+                            16 Agustus 2026<br>
+                            (08.25 WITA)
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
+                          <dd>
+                            <a href="https://maps.google.com/?q=-0.4665000,117.1405000"
+                              target="_blank" rel="noopener noreferrer"
+                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                            </a>
+                          </dd>
+                        </dl>
+
+                        <div class="flex justify-end items-center mt-3">
+                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0006"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
+                            <span>Lihat Detail & Foto</span>
+                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd"></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                                  <div class="border-b">
+                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
+                      <div class="flex flex-col items-start">
+                        <span class="font-medium text-gray-900">HB-2026-0007</span>
+                        <span class="text-sm text-gray-600 truncate">Jalan Dr. Soetomo</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="inline-block w-3 h-3 rounded-full 
+                          
+                          
+                          
+                          
+                          
+                          
+                          bg-green-500">
+                        </span>
+                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
+                          viewBox="0 0 20 20">
+                          <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </button>
+                    <div class="accordion-content hidden px-4 pb-3 pt-0">
+                      <div class="space-y-3 text-sm">
+                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            
+                            
+                            
+                            
+                            
+                            text-green-800">
+                            
+                            
+                            
+                            
+                            
+                            
+                            Selesai
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
+                          <dd
+                            class="font-medium 
+                            
+                            text-red-800
+                            
+                            ">
+                            
+                            Darurat
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
+                          <dd>
+                            07 Agustus 2026<br>
+                            (03.18 WITA)
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
+                          <dd>
+                            <a href="https://maps.google.com/?q=-0.4678000,117.1426000"
+                              target="_blank" rel="noopener noreferrer"
+                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                            </a>
+                          </dd>
+                        </dl>
+
+                        <div class="flex justify-end items-center mt-3">
+                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0007"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
+                            <span>Lihat Detail & Foto</span>
+                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd"></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                                  <div class="border-b">
+                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
+                      <div class="flex flex-col items-start">
+                        <span class="font-medium text-gray-900">HB-2026-0008</span>
+                        <span class="text-sm text-gray-600 truncate">Jalan Agus Salim</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="inline-block w-3 h-3 rounded-full 
+                          bg-yellow-500
+                          
+                          
+                          
+                          
+                          
+                          ">
+                        </span>
+                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
+                          viewBox="0 0 20 20">
+                          <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </button>
+                    <div class="accordion-content hidden px-4 pb-3 pt-0">
+                      <div class="space-y-3 text-sm">
+                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
+                          <dd
+                            class="font-medium 
+                            text-yellow-800
+                            
+                            
+                            
+                            
+                            
+                            ">
+                            Pending
+                            
+                            
+                            
+                            
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
+                          <dd
+                            class="font-medium 
+                            text-gray-800
+                            
+                            
+                            ">
+                            Belum Diklasifikasi
+                            
+                            
+                            
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
+                          <dd>
+                            28 Juli 2026<br>
+                            (22.11 WITA)
+                          </dd>
+
+                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
+                          <dd>
+                            <a href="https://maps.google.com/?q=-0.4691000,117.1447000"
+                              target="_blank" rel="noopener noreferrer"
+                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
+                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                            </a>
+                          </dd>
+                        </dl>
+
+                        <div class="flex justify-end items-center mt-3">
+                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0008"
                             class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
                             <span>Lihat Detail & Foto</span>
                             <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -1741,12 +2189,6 @@
                             Rutin
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             19 Juli 2026<br>
@@ -1780,200 +2222,8 @@
                                   <div class="border-b">
                     <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
                       <div class="flex flex-col items-start">
-                        <span class="font-medium text-gray-900">HB-2026-0013</span>
-                        <span class="text-sm text-gray-600 truncate">Jalan Suryanata</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="inline-block w-3 h-3 rounded-full 
-                          
-                          
-                          
-                          
-                          
-                          bg-indigo-500
-                          ">
-                        </span>
-                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
-                          viewBox="0 0 20 20">
-                          <path fill-rule="evenodd"
-                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                            clip-rule="evenodd"></path>
-                        </svg>
-                      </div>
-                    </button>
-                    <div class="accordion-content hidden px-4 pb-3 pt-0">
-                      <div class="space-y-3 text-sm">
-                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
-                          <dd
-                            class="font-medium 
-                            
-                            
-                            
-                            
-                            
-                            text-indigo-800
-                            ">
-                            
-                            
-                            
-                            
-                            
-                            Sedang Dikerjakan
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
-                          <dd
-                            class="font-medium 
-                            
-                            text-red-800
-                            
-                            ">
-                            
-                            Darurat
-                            
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
-                          <dd>
-                            13 Juni 2026<br>
-                            (21.36 WITA)
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
-                          <dd>
-                            <a href="https://maps.google.com/?q=-0.4756000,117.1363000"
-                              target="_blank" rel="noopener noreferrer"
-                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                            </a>
-                          </dd>
-                        </dl>
-
-                        <div class="flex justify-end items-center mt-3">
-                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0013"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
-                            <span>Lihat Detail & Foto</span>
-                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                              <path fill-rule="evenodd"
-                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                clip-rule="evenodd"></path>
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                                  <div class="border-b">
-                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
-                      <div class="flex flex-col items-start">
-                        <span class="font-medium text-gray-900">HB-2026-0017</span>
-                        <span class="text-sm text-gray-600 truncate">Jalan Juanda Gg. 16</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="inline-block w-3 h-3 rounded-full 
-                          
-                          
-                          bg-pink-500
-                          
-                          
-                          
-                          ">
-                        </span>
-                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
-                          viewBox="0 0 20 20">
-                          <path fill-rule="evenodd"
-                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                            clip-rule="evenodd"></path>
-                        </svg>
-                      </div>
-                    </button>
-                    <div class="accordion-content hidden px-4 pb-3 pt-0">
-                      <div class="space-y-3 text-sm">
-                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
-                          <dd
-                            class="font-medium 
-                            
-                            
-                            text-pink-800
-                            
-                            
-                            
-                            ">
-                            
-                            
-                            Menunggu Survei
-                            
-                            
-                            
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
-                          <dd
-                            class="font-medium 
-                            
-                            
-                            text-teal-800
-                            ">
-                            
-                            
-                            Biasa
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
-                          <dd>
-                            09 Mei 2026<br>
-                            (01.08 WITA)
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
-                          <dd>
-                            <a href="https://maps.google.com/?q=-0.4808000,117.1447000"
-                              target="_blank" rel="noopener noreferrer"
-                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                            </a>
-                          </dd>
-                        </dl>
-
-                        <div class="flex justify-end items-center mt-3">
-                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0017"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
-                            <span>Lihat Detail & Foto</span>
-                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                              <path fill-rule="evenodd"
-                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                clip-rule="evenodd"></path>
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                                  <div class="border-b">
-                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
-                      <div class="flex flex-col items-start">
-                        <span class="font-medium text-gray-900">HB-2026-0021</span>
-                        <span class="text-sm text-gray-600 truncate">Jalan Gatot Subroto Gg. 20</span>
+                        <span class="font-medium text-gray-900">HB-2026-0010</span>
+                        <span class="text-sm text-gray-600 truncate">Jalan Cendana</span>
                       </div>
                       <div class="flex items-center gap-2">
                         <span
@@ -2020,102 +2270,6 @@
                           <dd
                             class="font-medium 
                             
-                            
-                            
-                            text-blue-800">
-                            
-                            
-                            
-                            Rutin
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
-                          <dd>
-                            03 April 2026<br>
-                            (05.40 WITA)
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
-                          <dd>
-                            <a href="https://maps.google.com/?q=-0.4860000,117.1342000"
-                              target="_blank" rel="noopener noreferrer"
-                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                            </a>
-                          </dd>
-                        </dl>
-
-                        <div class="flex justify-end items-center mt-3">
-                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0021"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
-                            <span>Lihat Detail & Foto</span>
-                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                              <path fill-rule="evenodd"
-                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                clip-rule="evenodd"></path>
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                                  <div class="border-b">
-                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
-                      <div class="flex flex-col items-start">
-                        <span class="font-medium text-gray-900">HB-2026-0025</span>
-                        <span class="text-sm text-gray-600 truncate">Jalan Cendana Gg. 24</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="inline-block w-3 h-3 rounded-full 
-                          
-                          
-                          
-                          bg-purple-500
-                          
-                          
-                          ">
-                        </span>
-                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
-                          viewBox="0 0 20 20">
-                          <path fill-rule="evenodd"
-                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                            clip-rule="evenodd"></path>
-                        </svg>
-                      </div>
-                    </button>
-                    <div class="accordion-content hidden px-4 pb-3 pt-0">
-                      <div class="space-y-3 text-sm">
-                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
-                          <dd
-                            class="font-medium 
-                            
-                            
-                            
-                            text-purple-800
-                            
-                            
-                            ">
-                            
-                            
-                            
-                            Sudah Disurvei
-                            
-                            
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
-                          <dd
-                            class="font-medium 
-                            
                             text-red-800
                             
                             ">
@@ -2125,21 +2279,15 @@
                             
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
-                            26 Februari 2026<br>
-                            (09.12 WITA)
+                            10 Juli 2026<br>
+                            (12.57 WITA)
                           </dd>
 
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
                           <dd>
-                            <a href="https://maps.google.com/?q=-0.4912000,117.1426000"
+                            <a href="https://maps.google.com/?q=-0.4717000,117.1300000"
                               target="_blank" rel="noopener noreferrer"
                               class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
                               Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
@@ -2148,199 +2296,7 @@
                         </dl>
 
                         <div class="flex justify-end items-center mt-3">
-                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0025"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
-                            <span>Lihat Detail & Foto</span>
-                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                              <path fill-rule="evenodd"
-                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                clip-rule="evenodd"></path>
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                                  <div class="border-b">
-                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
-                      <div class="flex flex-col items-start">
-                        <span class="font-medium text-gray-900">HB-2026-0029</span>
-                        <span class="text-sm text-gray-600 truncate">Jalan Merdeka Gg. 28</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="inline-block w-3 h-3 rounded-full 
-                          bg-yellow-500
-                          
-                          
-                          
-                          
-                          
-                          ">
-                        </span>
-                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
-                          viewBox="0 0 20 20">
-                          <path fill-rule="evenodd"
-                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                            clip-rule="evenodd"></path>
-                        </svg>
-                      </div>
-                    </button>
-                    <div class="accordion-content hidden px-4 pb-3 pt-0">
-                      <div class="space-y-3 text-sm">
-                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
-                          <dd
-                            class="font-medium 
-                            text-yellow-800
-                            
-                            
-                            
-                            
-                            
-                            ">
-                            Pending
-                            
-                            
-                            
-                            
-                            
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
-                          <dd
-                            class="font-medium 
-                            text-gray-800
-                            
-                            
-                            ">
-                            Belum Diklasifikasi
-                            
-                            
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
-                          <dd>
-                            20 Januari 2026<br>
-                            (13.44 WITA)
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
-                          <dd>
-                            <a href="https://maps.google.com/?q=-0.4964000,117.1321000"
-                              target="_blank" rel="noopener noreferrer"
-                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                            </a>
-                          </dd>
-                        </dl>
-
-                        <div class="flex justify-end items-center mt-3">
-                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0029"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
-                            <span>Lihat Detail & Foto</span>
-                            <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                              <path fill-rule="evenodd"
-                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                clip-rule="evenodd"></path>
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                                  <div class="border-b">
-                    <button type="button" class="accordion-header w-full flex justify-between items-center px-4 py-3">
-                      <div class="flex flex-col items-start">
-                        <span class="font-medium text-gray-900">HB-2025-0033</span>
-                        <span class="text-sm text-gray-600 truncate">Jalan Antasari Gg. 32</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="inline-block w-3 h-3 rounded-full 
-                          
-                          
-                          
-                          
-                          bg-orange-500
-                          
-                          ">
-                        </span>
-                        <svg class="accordion-icon transition-transform w-5 h-5" fill="currentColor"
-                          viewBox="0 0 20 20">
-                          <path fill-rule="evenodd"
-                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                            clip-rule="evenodd"></path>
-                        </svg>
-                      </div>
-                    </button>
-                    <div class="accordion-content hidden px-4 pb-3 pt-0">
-                      <div class="space-y-3 text-sm">
-                        <dl class="grid grid-cols-[auto_1fr] gap-y-2">
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Status</dt>
-                          <dd
-                            class="font-medium 
-                            
-                            
-                            
-                            
-                            text-orange-800
-                            
-                            ">
-                            
-                            
-                            
-                            
-                            Menunggu Jadwal
-                            
-                            
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Jenis</dt>
-                          <dd
-                            class="font-medium 
-                            
-                            
-                            
-                            text-blue-800">
-                            
-                            
-                            
-                            Rutin
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
-                          <dd>
-                            15 Desember 2025<br>
-                            (17.16 WITA)
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Lokasi</dt>
-                          <dd>
-                            <a href="https://maps.google.com/?q=-0.5016000,117.1405000"
-                              target="_blank" rel="noopener noreferrer"
-                              class="text-blue-600 underline whitespace-nowrap inline-flex items-center gap-1 align-middle">
-                              Lihat di Google Maps <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
-                            </a>
-                          </dd>
-                        </dl>
-
-                        <div class="flex justify-end items-center mt-3">
-                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2025-0033"
+                          <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0010"
                             class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition text-sm">
                             <span>Lihat Detail & Foto</span>
                             <svg class="ml-1 w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -2362,11 +2318,52 @@
               <div
                 class="order-2 sm:order-1 w-full sm:w-auto text-sm text-gray-500 mb-3 sm:mb-0 text-center sm:text-left mt-3 sm:mt-0">
                 Menampilkan <span class="font-semibold">1</span> sampai
-                <span class="font-semibold">9</span> dari
-                <span class="font-semibold">9</span> pengaduan
+                <span class="font-semibold">10</span> dari
+                <span class="font-semibold">36</span> pengaduan
               </div>
 
               <div class="order-1 sm:order-2 w-full sm:w-auto inline-flex gap-1 flex-wrap justify-center sm:justify-end">
+                                  <nav role="navigation" aria-label="Pagination Navigation" class="flex justify-between">
+                    
+                                          <span
+                        class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-400 bg-white border border-gray-300 cursor-default rounded-l-md">
+                        <span class="sr-only">Previous</span>
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                          fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd"
+                            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                            clip-rule="evenodd" />
+                        </svg>
+                      </span>
+                    
+                    
+                                                                  <span aria-current="page"
+                          class="z-10 bg-brand-blue border-brand-blue text-white relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                          1
+                        </span>
+                                                                                        <a href="http://localhost/hantu-banyu/pengaduan/lihat?page=2"
+                          class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium ">
+                          2
+                        </a>
+                                                                                        <span
+                          class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hidden sm:inline-flex">...</span>
+                                                                                        <a href="http://localhost/hantu-banyu/pengaduan/lihat?page=4"
+                          class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium ">
+                          4
+                        </a>
+                                          
+                    
+                                          <a href="http://localhost/hantu-banyu/pengaduan/lihat?page=2" rel="next"
+                        class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50">
+                        <span class="sr-only">Next</span>
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                          fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            clip-rule="evenodd" />
+                        </svg>
+                      </a>
+                                      </nav>
                               </div>
             </div>
           </div>

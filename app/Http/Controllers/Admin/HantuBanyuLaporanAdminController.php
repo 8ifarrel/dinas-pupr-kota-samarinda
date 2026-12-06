@@ -145,8 +145,8 @@ class HantuBanyuLaporanAdminController extends Controller
       'periode_bulan' => ['nullable', 'date_format:Y-m'],
     ]);
 
-    // Excel tidak memuat foto maupun kelurahan asal pelapor, jadi relasi itu
-    // (yang dibutuhkan PDF) tidak ikut dimuat.
+    // Excel tidak memuat foto maupun riwayat tindak lanjut lengkap, jadi
+    // relasi itu (yang dibutuhkan PDF) tidak ikut dimuat.
     $query = HantuBanyuLaporan::with([
       'pelapor:id,nama_lengkap,nomor_telepon',
       'kecamatan:id,nama',
@@ -212,7 +212,7 @@ class HantuBanyuLaporanAdminController extends Controller
     $sheet->getStyle('A2')->getFont()->setItalic(true)->setSize(10);
 
     $kepala = [
-      'No. Laporan', 'Tanggal Masuk', 'Jam', 'Dibuat Oleh', 'Nama Pelapor', 'Nomor Telepon',
+      'No. Laporan', 'Tanggal Masuk', 'Jam', 'Nama Pelapor', 'Nomor Telepon',
       'Kecamatan', 'Kelurahan', 'Nama Jalan', 'Detail Lokasi', 'Latitude', 'Longitude',
       'Status Terkini', 'Jenis', 'Deskripsi Pengaduan',
     ];
@@ -221,7 +221,7 @@ class HantuBanyuLaporanAdminController extends Controller
     foreach ($kepala as $i => $judulKolom) {
       $sheet->setCellValue([$i + 1, $baris], $judulKolom);
     }
-    $sheet->getStyle('A4:O4')->getFont()->setBold(true);
+    $sheet->getStyle('A4:N4')->getFont()->setBold(true);
     $sheet->freezePane('A5');
 
     foreach ($laporan as $l) {
@@ -233,7 +233,6 @@ class HantuBanyuLaporanAdminController extends Controller
         $l->kode,
         Carbon::parse($l->created_at)->translatedFormat('d F Y'),
         Carbon::parse($l->created_at)->format('H:i'),
-        $l->label_pelapor,
         optional($l->pelapor)->nama_lengkap ?? '-',
         optional($l->pelapor)->nomor_telepon ?? '-',
         optional($l->kecamatan)->nama ?? '-',
@@ -248,9 +247,9 @@ class HantuBanyuLaporanAdminController extends Controller
       ];
 
       foreach ($nilai as $i => $isi) {
-        // Nomor telepon (kolom ke-6) ditulis sebagai teks apa adanya supaya
+        // Nomor telepon (kolom ke-5) ditulis sebagai teks apa adanya supaya
         // angka 0 di depannya tidak dipangkas Excel.
-        if ($i + 1 === 6) {
+        if ($i + 1 === 5) {
           $sheet->setCellValueExplicit([$i + 1, $baris], (string) $isi, DataType::TYPE_STRING);
           continue;
         }
@@ -259,11 +258,11 @@ class HantuBanyuLaporanAdminController extends Controller
       }
     }
 
-    foreach (range('A', 'O') as $kolom) {
+    foreach (range('A', 'N') as $kolom) {
       $sheet->getColumnDimension($kolom)->setAutoSize(true);
     }
     // Kolom teks panjang lebih enak dibaca dengan lebar tetap + bungkus baris.
-    foreach (['J', 'O'] as $kolom) {
+    foreach (['I', 'N'] as $kolom) {
       $sheet->getColumnDimension($kolom)->setAutoSize(false);
       $sheet->getColumnDimension($kolom)->setWidth(45);
       $sheet->getStyle($kolom . '5:' . $kolom . $baris)->getAlignment()->setWrapText(true);
@@ -282,7 +281,7 @@ class HantuBanyuLaporanAdminController extends Controller
   private function queryLaporanLengkap()
   {
     return HantuBanyuLaporan::with([
-      'pelapor.kelurahanAsal',
+      'pelapor',
       'kecamatan',
       'kelurahan',
       'foto',
@@ -361,7 +360,7 @@ class HantuBanyuLaporanAdminController extends Controller
   public function unduhPdfSatu($kode)
   {
     $laporan = HantuBanyuLaporan::with([
-      'pelapor.kelurahanAsal',
+      'pelapor',
       'kecamatan',
       'kelurahan',
       'foto',
@@ -428,7 +427,7 @@ class HantuBanyuLaporanAdminController extends Controller
   public function edit($kode)
   {
     $laporan = HantuBanyuLaporan::with([
-      'pelapor.kelurahanAsal',
+      'pelapor',
       'kecamatan',
       'kelurahan',
       'foto',

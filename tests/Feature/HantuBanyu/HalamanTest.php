@@ -23,19 +23,18 @@ class HalamanTest extends HantuBanyuTestCase
       'status' => ['admin', ['status_filter' => 'selesai']],
       'status-latest-id' => ['admin', ['status_filter' => 'sedang_dikerjakan']],
       'jenis' => ['admin', ['jenis_filter' => 'darurat']],
-      'pelapor-admin' => ['admin', ['pelapor_filter' => 'admin']],
       'rentang' => ['admin', ['tanggal_dari' => '2026-03-01', 'tanggal_sampai' => '2026-06-30']],
       'rentang-terbalik' => ['admin', ['tanggal_dari' => '2026-06-30', 'tanggal_sampai' => '2026-03-01']],
       'tanggal-ngawur' => ['admin', ['tanggal_dari' => 'kemarin']],
-      'kelurahan' => ['kelurahan', []],
-      'kelurahan-status' => ['kelurahan', ['status_filter' => 'pending']],
+      'tanpa-login' => ['publik', []],
+      'tanpa-login-status' => ['publik', ['status_filter' => 'pending']],
     ];
   }
 
   #[DataProvider('daftarPengaduanProvider')]
   public function test_daftar_pengaduan_publik(string $akun, array $query): void
   {
-    $akun === 'admin' ? $this->sebagaiAdmin() : $this->sebagaiKelurahan();
+    $akun === 'admin' ? $this->sebagaiAdmin() : $this->sebagaiPublik();
     $nama = 'daftar-pengaduan-' . $this->dataName();
 
     [$res, $jumlah] = $this->hitungQuery(fn() => $this->get(route('guest.hantu-banyu.pengaduan.index', $query)));
@@ -47,7 +46,7 @@ class HalamanTest extends HantuBanyuTestCase
 
   public static function petaProvider(): array
   {
-    return ['admin' => ['admin'], 'kelurahan' => ['kelurahan']];
+    return ['admin' => ['admin'], 'publik' => ['publik']];
   }
 
   /**
@@ -58,7 +57,7 @@ class HalamanTest extends HantuBanyuTestCase
   #[DataProvider('petaProvider')]
   public function test_peta_sebaran(string $akun): void
   {
-    $akun === 'admin' ? $this->sebagaiAdmin() : $this->sebagaiKelurahan();
+    $akun === 'admin' ? $this->sebagaiAdmin() : $this->sebagaiPublik();
     $nama = 'peta-sebaran-' . $akun;
 
     [$res, $jumlah] = $this->hitungQuery(fn() => $this->get(route('guest.hantu-banyu.peta-sebaran.index')));
@@ -89,7 +88,7 @@ class HalamanTest extends HantuBanyuTestCase
   {
     return [
       'publik-admin' => ['admin', 'guest.hantu-banyu.index'],
-      'publik-kelurahan' => ['kelurahan', 'guest.hantu-banyu.index'],
+      'publik-tanpa-login' => ['publik', 'guest.hantu-banyu.index'],
       'epanel' => ['admin', 'admin.hantu-banyu.statistik-laporan.index'],
     ];
   }
@@ -97,7 +96,7 @@ class HalamanTest extends HantuBanyuTestCase
   #[DataProvider('statistikProvider')]
   public function test_statistik(string $akun, string $route): void
   {
-    $akun === 'admin' ? $this->sebagaiAdmin() : $this->sebagaiKelurahan();
+    $akun === 'admin' ? $this->sebagaiAdmin() : $this->sebagaiPublik();
     $nama = 'statistik-' . $this->dataName();
 
     [$res, $jumlah] = $this->hitungQuery(fn() => $this->get(route($route)));

@@ -7,7 +7,6 @@ Waktu masuk: 04 Juni 2026, 16.29 WITA • Status terkini: Selesai • Jenis: Pen
 DATA PELAPOR
 
 Nama Lengkap      : Pelapor Uji 14
-Asal Kelurahan    : Sidodadi
 Nomor Telepon     : 081203102947
 Alamat            : RT 2, Samarinda
 
@@ -59,7 +58,6 @@ Waktu masuk: 13 Juni 2026, 21.36 WITA • Status terkini: Sedang Dikerjakan • 
 DATA PELAPOR
 
 Nama Lengkap      : Pelapor Uji 13
-Asal Kelurahan    : Air Putih
 Nomor Telepon     : 081203095028
 Alamat            : RT 1, Samarinda
 
@@ -105,7 +103,6 @@ Waktu masuk: 23 Juni 2026, 02.43 WITA • Status terkini: Menunggu Jadwal Penger
 DATA PELAPOR
 
 Nama Lengkap      : Pelapor Uji 12
-Asal Kelurahan    : Karang Asam Ulu
 Nomor Telepon     : 081203087109
 Alamat            : RT 12, Samarinda
 

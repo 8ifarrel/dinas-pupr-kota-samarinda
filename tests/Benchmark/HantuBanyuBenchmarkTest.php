@@ -35,7 +35,6 @@ class HantuBanyuBenchmarkTest extends TestCase
   {
     $akun = HantuBanyuFixture::seed(1500, null, 400);
     $admin = \App\Models\User::find($akun['admin_id']);
-    $kel = \App\Models\UserKelurahan::find($akun['kelurahan_user_id']);
 
     $this->actingAs($admin, 'web');
     $this->ukur('peta-sebaran (admin)', '/hantu-banyu/peta-sebaran');
@@ -49,9 +48,8 @@ class HantuBanyuBenchmarkTest extends TestCase
     $this->ukur('excel pemeriksaan semua', '/e-panel/hantu-banyu/pemeriksaan-berkala/unduh-excel?mode=semua', 3);
 
     $this->app['auth']->forgetGuards();
-    $this->actingAs($kel, 'kelurahan');
-    $this->ukur('peta-sebaran (kelurahan)', '/hantu-banyu/peta-sebaran');
-    $this->ukur('statistik publik (kelurahan)', '/hantu-banyu');
+    $this->ukur('peta-sebaran (publik)', '/hantu-banyu/peta-sebaran');
+    $this->ukur('statistik publik (publik)', '/hantu-banyu');
 
     $this->simpan('data-besar');
     $this->assertTrue(true);
@@ -73,7 +71,6 @@ class HantuBanyuBenchmarkTest extends TestCase
     $this->ukur('pdf pemeriksaan semua', '/e-panel/hantu-banyu/pemeriksaan-berkala/unduh-pdf?mode=semua', 2);
 
     $this->app['auth']->forgetGuards();
-    $this->actingAs(\App\Models\UserKelurahan::find($akun['kelurahan_user_id']), 'kelurahan');
     $url = \Illuminate\Support\Facades\URL::temporarySignedRoute('guest.hantu-banyu.pengaduan.pdf', now()->addMinutes(15), ['kode' => 'HB-2026-0007']);
     $this->ukur('pdf bukti pengaduan', $url, 2);
 

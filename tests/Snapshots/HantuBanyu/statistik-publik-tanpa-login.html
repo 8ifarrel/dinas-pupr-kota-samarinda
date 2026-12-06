@@ -57,41 +57,7 @@
 
     <div class="ms-auto lg:ms-0 flex lg:order-2 items-center gap-2 lg:gap-3 rtl:space-x-reverse">
       
-                    <div class="relative">
-          <button data-dropdown-toggle="dropdownAkunSaya" data-dropdown-placement="bottom-end" type="button"
-            class="self-center inline-flex items-center gap-2 text-brand-blue bg-white font-semibold rounded-xl text-sm px-3 py-2 lg:px-4 lg:py-2 shadow focus:outline-none focus:ring-4 focus:ring-yellow-300">
-            <i class="fa-solid fa-circle-user"></i>
-            <span class="hidden sm:inline">Akun Saya</span>
-            <svg class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4" />
-            </svg>
-          </button>
-          <div id="dropdownAkunSaya"
-            class="z-50 hidden bg-white text-gray-700 divide-y divide-gray-100 rounded-lg shadow-lg border w-60">
-            <div class="px-4 py-3">
-              <p class="text-sm font-semibold text-gray-900 truncate">
-                Operator Air Putih
-              </p>
-              <p class="text-xs text-gray-500 truncate">
-                Operator Kelurahan
-              </p>
-            </div>
-            <ul class="py-1 text-sm">
-                              <li>
-                  <a href="http://localhost/hantu-banyu/akun"
-                    class="block px-4 py-2 hover:bg-gray-100">Kelola Akun</a>
-                </li>
-                            <li>
-                <form method="POST" action="http://localhost/hantu-banyu/logout">
-                  <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                  <button type="submit" class="w-full text-left block px-4 py-2 text-red-600 hover:bg-gray-100">
-                    Logout
-                  </button>
-                </form>
-              </li>
-            </ul>
-          </div>
-        </div>
-            <a type="button" href="http://localhost"
+                  <a type="button" href="http://localhost"
         class="self-center text-brand-blue bg-brand-yellow focus:ring-4 focus:outline-none focus:ring-yellow-300 font-semibold rounded-xl text-sm px-3 py-2 lg:px-4 lg:py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
         Portal
       </a>
@@ -442,11 +408,6 @@
           "
         >
           
-                      <a href="http://localhost/hantu-banyu/pengaduan/buat"
-              class="inline-flex justify-center items-center px-4 py-2 3xl:py-3 3xl:px-6 text-sm 2xl:text-base font-semibold text-white rounded-lg bg-brand-blue hover:bg-brand-yellow hover:text-brand-blue shadow-lg transition">
-              Buat Pengaduan
-              <i class="fa-solid fa-paper-plane ms-1.5"></i>
-            </a>
                     <a href="http://localhost/hantu-banyu/pengaduan/lihat"
             class="inline-flex justify-center items-center px-4 py-2 3xl:py-3 3xl:px-6 text-sm 2xl:text-base font-medium text-brand-blue rounded-lg border border-brand-blue hover:bg-brand-blue hover:text-white shadow-lg transition">
             Lihat Semua Pengaduan
@@ -534,8 +495,7 @@
   <section class="py-6 sm:py-8 lg:py-16 px-4 sm:px-6 lg:px-16">
     <div class="text-center space-y-1.5 pb-5 lg:pb-10">
       <h2 class="text-3xl lg:text-4xl font-bold">Statistik Pengaduan</h2>
-      
-      <p class="text-gray-500 text-base lg:text-lg">Kelurahan Air Putih</p>
+      <p class="text-gray-500 text-base lg:text-lg">Seluruh Kelurahan Kota Samarinda</p>
     </div>
 
 
@@ -546,29 +506,29 @@
         <span class="text-xs text-gray-500">Total Laporan</span>
         <i class="fa-solid fa-file-lines text-blue-500"></i>
       </div>
-      <div class="text-2xl font-bold text-gray-900 mt-2">6</div>
+      <div class="text-2xl font-bold text-gray-900 mt-2">36</div>
     </div>
     <div class="bg-white rounded-lg shadow-lg border p-5">
       <div class="flex items-center justify-between">
         <span class="text-xs text-gray-500">Sedang Diproses</span>
         <i class="fa-solid fa-spinner text-indigo-500"></i>
       </div>
-      <div class="text-2xl font-bold text-gray-900 mt-2">4</div>
+      <div class="text-2xl font-bold text-gray-900 mt-2">22</div>
     </div>
     <div class="bg-white rounded-lg shadow-lg border p-5">
       <div class="flex items-center justify-between">
         <span class="text-xs text-gray-500">Selesai</span>
         <i class="fa-solid fa-circle-check text-green-500"></i>
       </div>
-      <div class="text-2xl font-bold text-gray-900 mt-2">1</div>
-      <div class="text-xs text-gray-400 mt-1">17% dari total</div>
+      <div class="text-2xl font-bold text-gray-900 mt-2">8</div>
+      <div class="text-xs text-gray-400 mt-1">22% dari total</div>
     </div>
     <div class="bg-white rounded-lg shadow-lg border p-5">
       <div class="flex items-center justify-between">
         <span class="text-xs text-gray-500">Belum Diproses</span>
         <i class="fa-solid fa-clock text-yellow-500"></i>
       </div>
-      <div class="text-2xl font-bold text-gray-900 mt-2">1</div>
+      <div class="text-2xl font-bold text-gray-900 mt-2">6</div>
     </div>
   </div>
 
@@ -588,6 +548,7 @@
         </select>
         <select id="masukYear" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200">
                       <option value="2026">2026</option>
+                      <option value="2025">2025</option>
                   </select>
       </div>
     </div>
@@ -611,6 +572,7 @@
           <select id="diprosesMonth" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200"></select>
           <select id="diprosesYear" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200">
                           <option value="2026">2026</option>
+                          <option value="2025">2025</option>
                       </select>
         </div>
       </div>
@@ -632,6 +594,7 @@
           <select id="jenisMonth" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200"></select>
           <select id="jenisYear" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200">
                           <option value="2026">2026</option>
+                          <option value="2025">2025</option>
                       </select>
         </div>
       </div>
@@ -646,9 +609,56 @@
   </div>
 
   
+    <div class="bg-white rounded-lg shadow-lg border p-6 mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h3 class="font-semibold text-gray-900">Sebaran Laporan per Kecamatan</h3>
+        </div>
+        <div class="flex gap-2">
+          <select id="kecMonth" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200"></select>
+          <select id="kecYear" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                          <option value="2026">2026</option>
+                          <option value="2025">2025</option>
+                      </select>
+        </div>
+      </div>
+      <div class="relative" style="height: 288px">
+        <canvas id="chartKecamatan"></canvas>
+        <div id="nodataKec"
+          class="absolute inset-0 hidden items-center justify-center text-gray-400 text-sm bg-white">
+          Tidak ada data pada periode ini
+        </div>
+      </div>
+    </div>
+
   
-  
-    </section>
+    <div class="bg-white rounded-lg shadow-lg border p-6 mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h3 class="font-semibold text-gray-900">Sebaran Laporan per Kelurahan</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="kelKecamatan" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                          <option value="Samarinda Ilir">Samarinda Ilir</option>
+                          <option value="Samarinda Ulu">Samarinda Ulu</option>
+                          <option value="Sungai Kunjang">Sungai Kunjang</option>
+                      </select>
+          <select id="kelMonth" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200"></select>
+          <select id="kelYear" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                          <option value="2026">2026</option>
+                          <option value="2025">2025</option>
+                      </select>
+        </div>
+      </div>
+      <div class="relative" id="kelChartWrap" style="height: 288px">
+        <canvas id="chartKelurahan"></canvas>
+        <div id="nodataKel"
+          class="absolute inset-0 hidden items-center justify-center text-gray-400 text-sm bg-white">
+          Tidak ada data pada periode ini
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer class="bg-[#D9D9D9D9] flex flex-col items-center">
   <div
@@ -794,8 +804,8 @@
 
   
           <div id="statistik-hantu-banyu-data" class="hidden"
-      data-by-ym="{&quot;2026&quot;:{&quot;9&quot;:{&quot;masuk&quot;:1,&quot;status&quot;:{&quot;pending&quot;:1,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:1,&quot;darurat&quot;:0,&quot;biasa&quot;:0,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}},&quot;8&quot;:{&quot;masuk&quot;:1,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:1},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:0,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}},&quot;6&quot;:{&quot;masuk&quot;:1,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:1,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:0,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}},&quot;4&quot;:{&quot;masuk&quot;:1,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:1,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:0,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}},&quot;2&quot;:{&quot;masuk&quot;:1,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:1,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:0,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}},&quot;1&quot;:{&quot;masuk&quot;:1,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:1,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:0,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}}}}"
-      data-kecamatan-list="[&quot;Samarinda Ulu&quot;]"
+      data-by-ym="{&quot;2026&quot;:{&quot;9&quot;:{&quot;masuk&quot;:4,&quot;status&quot;:{&quot;pending&quot;:1,&quot;diterima&quot;:1,&quot;menunggu_survei&quot;:1,&quot;sudah_disurvei&quot;:1,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:1,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:2,&quot;Samarinda Ilir&quot;:2},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1,&quot;Sidodadi&quot;:1},&quot;Samarinda Ilir&quot;:{&quot;Sidomulyo&quot;:1,&quot;Pelita&quot;:1}}},&quot;8&quot;:{&quot;masuk&quot;:3,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:1,&quot;sedang_dikerjakan&quot;:1,&quot;selesai&quot;:1},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Sungai Kunjang&quot;:2,&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Sungai Kunjang&quot;:{&quot;Loa Bakung&quot;:1,&quot;Karang Asam Ulu&quot;:1},&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}},&quot;7&quot;:{&quot;masuk&quot;:4,&quot;status&quot;:{&quot;pending&quot;:1,&quot;diterima&quot;:1,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:1,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:1},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:1,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1,&quot;Samarinda Ilir&quot;:2,&quot;Sungai Kunjang&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Sidodadi&quot;:1},&quot;Samarinda Ilir&quot;:{&quot;Sidomulyo&quot;:1,&quot;Pelita&quot;:1},&quot;Sungai Kunjang&quot;:{&quot;Loa Bakung&quot;:1}}},&quot;6&quot;:{&quot;masuk&quot;:3,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:1,&quot;sedang_dikerjakan&quot;:1,&quot;selesai&quot;:1},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Sungai Kunjang&quot;:1,&quot;Samarinda Ulu&quot;:2},&quot;kelurahan&quot;:{&quot;Sungai Kunjang&quot;:{&quot;Karang Asam Ulu&quot;:1},&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1,&quot;Sidodadi&quot;:1}}},&quot;5&quot;:{&quot;masuk&quot;:3,&quot;status&quot;:{&quot;pending&quot;:1,&quot;diterima&quot;:1,&quot;menunggu_survei&quot;:1,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:1,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Samarinda Ilir&quot;:2,&quot;Sungai Kunjang&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ilir&quot;:{&quot;Sidomulyo&quot;:1,&quot;Pelita&quot;:1},&quot;Sungai Kunjang&quot;:{&quot;Loa Bakung&quot;:1}}},&quot;4&quot;:{&quot;masuk&quot;:4,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:1,&quot;menunggu_jadwal_pengerjaan&quot;:1,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:2},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:2},&quot;kecamatan&quot;:{&quot;Sungai Kunjang&quot;:1,&quot;Samarinda Ulu&quot;:2,&quot;Samarinda Ilir&quot;:1},&quot;kelurahan&quot;:{&quot;Sungai Kunjang&quot;:{&quot;Karang Asam Ulu&quot;:1},&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1,&quot;Sidodadi&quot;:1},&quot;Samarinda Ilir&quot;:{&quot;Sidomulyo&quot;:1}}},&quot;3&quot;:{&quot;masuk&quot;:3,&quot;status&quot;:{&quot;pending&quot;:1,&quot;diterima&quot;:1,&quot;menunggu_survei&quot;:1,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:1,&quot;darurat&quot;:0,&quot;biasa&quot;:1,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Samarinda Ilir&quot;:1,&quot;Sungai Kunjang&quot;:2},&quot;kelurahan&quot;:{&quot;Samarinda Ilir&quot;:{&quot;Pelita&quot;:1},&quot;Sungai Kunjang&quot;:{&quot;Loa Bakung&quot;:1,&quot;Karang Asam Ulu&quot;:1}}},&quot;2&quot;:{&quot;masuk&quot;:3,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:1,&quot;menunggu_jadwal_pengerjaan&quot;:1,&quot;sedang_dikerjakan&quot;:1,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:2,&quot;Samarinda Ilir&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1,&quot;Sidodadi&quot;:1},&quot;Samarinda Ilir&quot;:{&quot;Sidomulyo&quot;:1}}},&quot;1&quot;:{&quot;masuk&quot;:4,&quot;status&quot;:{&quot;pending&quot;:1,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:1,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:2},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:1,&quot;darurat&quot;:2,&quot;biasa&quot;:0,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Samarinda Ilir&quot;:1,&quot;Sungai Kunjang&quot;:2,&quot;Samarinda Ulu&quot;:1},&quot;kelurahan&quot;:{&quot;Samarinda Ilir&quot;:{&quot;Pelita&quot;:1},&quot;Sungai Kunjang&quot;:{&quot;Loa Bakung&quot;:1,&quot;Karang Asam Ulu&quot;:1},&quot;Samarinda Ulu&quot;:{&quot;Air Putih&quot;:1}}}},&quot;2025&quot;:{&quot;12&quot;:{&quot;masuk&quot;:3,&quot;status&quot;:{&quot;pending&quot;:0,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:1,&quot;menunggu_jadwal_pengerjaan&quot;:1,&quot;sedang_dikerjakan&quot;:1,&quot;selesai&quot;:0},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:0,&quot;darurat&quot;:1,&quot;biasa&quot;:1,&quot;rutin&quot;:1},&quot;kecamatan&quot;:{&quot;Samarinda Ulu&quot;:1,&quot;Samarinda Ilir&quot;:2},&quot;kelurahan&quot;:{&quot;Samarinda Ulu&quot;:{&quot;Sidodadi&quot;:1},&quot;Samarinda Ilir&quot;:{&quot;Sidomulyo&quot;:1,&quot;Pelita&quot;:1}}},&quot;11&quot;:{&quot;masuk&quot;:2,&quot;status&quot;:{&quot;pending&quot;:1,&quot;diterima&quot;:0,&quot;menunggu_survei&quot;:0,&quot;sudah_disurvei&quot;:0,&quot;menunggu_jadwal_pengerjaan&quot;:0,&quot;sedang_dikerjakan&quot;:0,&quot;selesai&quot;:1},&quot;jenis&quot;:{&quot;belum_diklasifikasikan&quot;:1,&quot;darurat&quot;:0,&quot;biasa&quot;:1,&quot;rutin&quot;:0},&quot;kecamatan&quot;:{&quot;Sungai Kunjang&quot;:2},&quot;kelurahan&quot;:{&quot;Sungai Kunjang&quot;:{&quot;Loa Bakung&quot;:1,&quot;Karang Asam Ulu&quot;:1}}}}}"
+      data-kecamatan-list="[&quot;Samarinda Ilir&quot;,&quot;Samarinda Ulu&quot;,&quot;Sungai Kunjang&quot;]"
       data-kelurahan-map="{&quot;Samarinda Ilir&quot;:[&quot;Pelita&quot;,&quot;Sidomulyo&quot;],&quot;Samarinda Ulu&quot;:[&quot;Air Putih&quot;,&quot;Sidodadi&quot;],&quot;Sungai Kunjang&quot;:[&quot;Karang Asam Ulu&quot;,&quot;Loa Bakung&quot;]}"
       data-now-year="2026"
       data-now-month="9"

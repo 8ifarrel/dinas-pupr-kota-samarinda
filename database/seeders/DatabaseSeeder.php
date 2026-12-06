@@ -32,10 +32,9 @@ class DatabaseSeeder extends Seeder
       TupoksiSeeder::class,
       SejarahDinasPUPRKotaSamarindaSeeder::class,
 
-      // 4. Wilayah: kelurahan mengacu kecamatan, akun kelurahan mengacu kelurahan.
+      // 4. Wilayah: kelurahan mengacu kecamatan.
       KecamatanSeeder::class,
       KelurahanSeeder::class,
-      UsersKelurahanSeeder::class,
 
       // 5. Berita: kategori dulu, lalu berita, lalu foto pendukungnya.
       BeritaKategoriSeeder::class,
@@ -64,7 +63,6 @@ class DatabaseSeeder extends Seeder
       UsersSeeder::class,
       JalanPeduliApiKeySeeder::class,
       HantuBanyuApiKeySeeder::class,
-      KelurahanApiKeySeeder::class,
 
       // 11. Statistik pengunjung; page_visits mengacu visitor_id pada tabel visitors.
       VisitorsSeeder::class,

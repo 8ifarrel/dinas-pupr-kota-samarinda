@@ -5,7 +5,7 @@
             "redirect": "http://localhost/hantu-banyu/pengaduan/buat",
             "errors": {
                 "koordinat": [
-                    "Titik lokasi berada di luar Kelurahan Air Putih. Anda hanya dapat melaporkan lokasi yang berada di dalam kelurahan Anda."
+                    "Titik lokasi berada di luar Kelurahan Air Putih. Pilih titik yang berada di dalam kelurahan tersebut, atau ganti kelurahannya."
                 ]
             },
             "success": null
@@ -15,7 +15,7 @@
             "redirect": "http://localhost/hantu-banyu/pengaduan/buat",
             "errors": {
                 "koordinat": [
-                    "Titik lokasi berada di luar Kelurahan Air Putih. Anda hanya dapat melaporkan lokasi yang berada di dalam kelurahan Anda."
+                    "Titik lokasi berada di luar Kelurahan Air Putih. Pilih titik yang berada di dalam kelurahan tersebut, atau ganti kelurahannya."
                 ]
             },
             "success": null

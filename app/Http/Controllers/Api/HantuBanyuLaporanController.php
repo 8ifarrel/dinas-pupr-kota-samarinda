@@ -18,11 +18,9 @@ use Illuminate\Support\Facades\Validator;
  * Pengiriman laporan Hantu Banyu lewat API, untuk sistem pihak ketiga yang
  * tidak memakai formulir web. Dilindungi kunci API Hantu Banyu.
  *
- * Perbedaan dengan formulir web: formulir mengunci wilayah ke akun kelurahan
- * yang login, sedangkan klien API tidak punya sesi. Karena itu kelurahan
- * dikirim eksplisit di badan permintaan, dan aturan wilayahnya tetap
- * ditegakkan lewat verifikasi koordinat yang sama (lihat koordinatDiKelurahan()
- * di bawah).
+ * Kelurahan dikirim eksplisit di badan permintaan, dan titik koordinatnya
+ * diverifikasi terhadap kelurahan itu lewat pemeriksaan yang sama dengan
+ * formulir web (lihat koordinatDiKelurahan() di bawah).
  */
 class HantuBanyuLaporanController extends Controller
 {
@@ -82,7 +80,6 @@ class HantuBanyuLaporanController extends Controller
     try {
       $pelapor = HantuBanyuPelapor::create([
         'nama_lengkap' => $request->input('nama_lengkap'),
-        'kelurahan_asal_id' => $kelurahan->id,
         'alamat' => $request->input('alamat'),
         'nomor_telepon' => $request->input('nomor_telepon'),
       ]);

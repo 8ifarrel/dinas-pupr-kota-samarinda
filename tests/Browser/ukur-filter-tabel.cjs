@@ -21,7 +21,6 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8191';
     const cek = (sel) => { const c = document.querySelector(sel); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); };
     set('filterTanggalDari', '2025-01-01');
     set('filterTanggalSampai', '2026-12-31');
-    set('filterDibuatOleh', 'kelurahan');
     cek('.filterStatus[value="selesai"]');
     cek('.filterStatus[value="pending"]');
     cek('.filterJenis[value="biasa"]');

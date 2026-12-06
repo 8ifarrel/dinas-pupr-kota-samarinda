@@ -122,13 +122,13 @@ class GeocodingTest extends HantuBanyuTestCase
   }
 
   /**
-   * Kirim form pengaduan sebagai akun kelurahan. Tiap skenario dikirim dua
+   * Kirim form pengaduan sebagai admin pengelola. Tiap skenario dikirim dua
    * kali dengan koordinat yang sama (mis. mengirim ulang setelah ditolak).
    */
   #[DataProvider('simpanProvider')]
   public function test_simpan_pengaduan_web(string $lat): void
   {
-    $this->sebagaiKelurahan();
+    $this->sebagaiAdmin();
     $nama = 'simpan-web-' . $this->dataName();
     $jejak = [];
 
@@ -157,7 +157,7 @@ class GeocodingTest extends HantuBanyuTestCase
     }
 
     $baru = DB::table('hantu_banyu_laporan')->where('id', '>', 37)->orderBy('id')
-      ->get(['kode', 'dibuat_oleh_tipe', 'kecamatan_id', 'kelurahan_id', 'latitude', 'longitude']);
+      ->get(['kode', 'dibuat_oleh_user_id', 'kecamatan_id', 'kelurahan_id', 'latitude', 'longitude']);
 
     $this->assertSnapshot($nama . '.json', json_encode([
       'kiriman' => $jejak,

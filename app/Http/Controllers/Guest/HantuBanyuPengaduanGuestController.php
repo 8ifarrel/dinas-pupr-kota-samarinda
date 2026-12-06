@@ -12,7 +12,6 @@ use App\Models\HantuBanyuPelapor;
 use App\Models\HantuBanyuLaporan;
 use App\Models\HantuBanyuLaporanFoto;
 use App\Models\HantuBanyuLaporanTindakLanjut;
-use App\Models\UserKelurahan;
 use App\Support\HantuBanyu\VerifikasiKoordinatKelurahan;
 use Spatie\Browsershot\Browsershot;
 use Carbon\Carbon;
@@ -25,62 +24,21 @@ class HantuBanyuPengaduanGuestController extends Controller
   public string $page_context = 'Hantu Banyu';
   public int $struktur_organisasi_id = 10;
 
-  private const TIPE_KELURAHAN = 'kelurahan';
-  private const TIPE_ADMIN = 'admin';
-
+  /** Hanya bisa dibuka admin pengelola (dijaga middleware hantu-banyu.kelola). */
   public function create()
   {
     $meta_description = "Temukan semua berita terbaru terkait infrastruktur dan kegiatan dari Dinas PUPR Kota Samarinda.";
     $page_subtitle = "Layanan Umum";
     $page_title = "Buat Laporan Hantu Banyu";
 
-    // Akun kelurahan: kecamatan & kelurahan dikunci ke wilayahnya sendiri.
-    // Admin UPTD: bebas memilih, jadi butuh daftar seluruh kelurahan.
-    $akun = $this->akunKelurahan();
-    $adalahAdmin = !$akun && Auth::guard('web')->check();
-
     return view('guest.pages.hantu-banyu.pengaduan.create', [
       'meta_description' => $meta_description,
       'page_title' => $page_title,
       'page_subtitle' => $page_subtitle,
       'page_context' => $this->page_context,
-      'akunKelurahan' => optional($akun)->kelurahan,
-      'akunKecamatan' => optional(optional($akun)->kelurahan)->kecamatan,
-      'adalahAdmin' => $adalahAdmin,
-      'daftarKecamatan' => $adalahAdmin
-        ? Kecamatan::orderBy('nama')->get(['id', 'nama'])
-        : collect(),
-      'daftarKelurahan' => $adalahAdmin
-        ? Kelurahan::orderBy('nama')->get(['id', 'nama', 'kecamatan_id'])
-        : collect(),
+      'daftarKecamatan' => Kecamatan::orderBy('nama')->get(['id', 'nama']),
+      'daftarKelurahan' => Kelurahan::orderBy('nama')->get(['id', 'nama', 'kecamatan_id']),
     ]);
-  }
-
-  /** Akun kelurahan yang login beserta relasi wilayahnya, atau null bila admin. */
-  private function akunKelurahan(): ?UserKelurahan
-  {
-    $akun = Auth::guard('kelurahan')->user();
-
-    if (!$akun instanceof UserKelurahan) {
-      return null;
-    }
-
-    $akun->loadMissing('kelurahan.kecamatan');
-
-    return $akun;
-  }
-
-  /**
-   * Kelurahan yang boleh dilihat/diisi akun ini.
-   *
-   * null berarti TIDAK dibatasi (admin) - jadi pemanggil harus memakai
-   * `when($id, ...)` alih-alih menganggap null sebagai "tidak ada wilayah".
-   */
-  private function kelurahanId(): ?int
-  {
-    $akun = Auth::guard('kelurahan')->user();
-
-    return $akun instanceof UserKelurahan ? (int) $akun->kelurahan_id : null;
   }
 
   public function store(Request $request)
@@ -111,10 +69,9 @@ class HantuBanyuPengaduanGuestController extends Controller
       'alamat' => 'required|string',
       'nomor_telepon' => 'required|regex:/^08[0-9]{8,13}$/',
       // Kecamatan tidak pernah dipercaya dari form: nilainya selalu ditimpa
-      // dari kelurahan yang dipilih. Bagi admin isian ini hanya diisi
-      // otomatis oleh JavaScript, jadi tidak layak jadi syarat wajib.
-      'kecamatan_id' => (!$this->akunKelurahan() && Auth::guard('web')->check())
-        ? 'nullable|exists:kecamatan,id' : 'required|exists:kecamatan,id',
+      // dari kelurahan yang dipilih. Isian ini hanya diisi otomatis oleh
+      // JavaScript, jadi tidak layak jadi syarat wajib.
+      'kecamatan_id' => 'nullable|exists:kecamatan,id',
       'kelurahan_id' => 'required|exists:kelurahan,id',
       'nama_jalan' => 'required|string|max:150',
       'longitude' => ['required', 'regex:/^[-+]?\d{1,3}\.\d{7}$/'],
@@ -126,31 +83,13 @@ class HantuBanyuPengaduanGuestController extends Controller
       'bordered-checkbox' => 'required',
     ], $messages);
 
-    // ------------------------------------------------------------------
-    // Wilayah laporan.
-    //
-    // Akun kelurahan terkunci di kelurahannya sendiri: pilihan apa pun yang
-    // dikirim form diabaikan. Admin UPTD boleh melapor atas nama kelurahan
-    // mana pun, jadi pilihannya dipakai apa adanya - tapi tetap harus
-    // kelurahan yang sungguh ada, dan titik koordinatnya tetap diverifikasi
-    // terhadap kelurahan yang dipilih itu.
-    // ------------------------------------------------------------------
-    $akunKelurahan = $this->akunKelurahan();
+    // Wilayah laporan: kelurahan pilihan admin dipakai apa adanya, tapi titik
+    // koordinatnya tetap diverifikasi terhadap kelurahan yang dipilih itu.
+    $kelSasaran = Kelurahan::with('kecamatan')->find($validated['kelurahan_id']);
 
-    if ($akunKelurahan) {
-      $kelSasaran = $akunKelurahan->kelurahan;
-
-      if (!$kelSasaran) {
-        return back()->withInput()
-          ->withErrors(['kelurahan_id' => 'Akun Anda belum terhubung ke kelurahan manapun. Hubungi admin.']);
-      }
-    } else {
-      $kelSasaran = Kelurahan::with('kecamatan')->find($validated['kelurahan_id']);
-
-      if (!$kelSasaran) {
-        return back()->withInput()
-          ->withErrors(['kelurahan_id' => 'Kelurahan yang dipilih tidak ditemukan.']);
-      }
+    if (!$kelSasaran) {
+      return back()->withInput()
+        ->withErrors(['kelurahan_id' => 'Kelurahan yang dipilih tidak ditemukan.']);
     }
 
     $validated['kelurahan_id'] = $kelSasaran->id;
@@ -173,16 +112,12 @@ class HantuBanyuPengaduanGuestController extends Controller
     if (!$lokasiValid) {
       return back()->withInput()->withErrors([
         'koordinat' => 'Titik lokasi berada di luar Kelurahan ' . $kelSasaran->nama
-          . ($akunKelurahan
-            ? '. Anda hanya dapat melaporkan lokasi yang berada di dalam kelurahan Anda.'
-            : '. Pilih titik yang berada di dalam kelurahan tersebut, atau ganti kelurahannya.'),
+          . '. Pilih titik yang berada di dalam kelurahan tersebut, atau ganti kelurahannya.',
       ]);
     }
 
-    // Simpan pelapor (asal kelurahan mengikuti wilayah laporan)
     $pelapor = HantuBanyuPelapor::create([
       'nama_lengkap' => $validated['nama_lengkap'],
-      'kelurahan_asal_id' => $kelSasaran->id,
       'alamat' => $validated['alamat'],
       'nomor_telepon' => $validated['nomor_telepon'],
     ]);
@@ -190,8 +125,7 @@ class HantuBanyuPengaduanGuestController extends Controller
     // Simpan laporan
     $laporan = HantuBanyuLaporan::create([
       'pelapor_id' => $pelapor->id,
-      'dibuat_oleh_tipe' => $akunKelurahan ? self::TIPE_KELURAHAN : self::TIPE_ADMIN,
-      'dibuat_oleh_user_id' => $akunKelurahan ? null : Auth::guard('web')->id(),
+      'dibuat_oleh_user_id' => Auth::guard('web')->id(),
       'nama_jalan' => $validated['nama_jalan'],
       'kecamatan_id' => $validated['kecamatan_id'],
       'kelurahan_id' => $validated['kelurahan_id'],
@@ -251,19 +185,13 @@ class HantuBanyuPengaduanGuestController extends Controller
       ->select(DB::raw('MAX(id) as id'))
       ->groupBy('laporan_id');
 
-    // Akun kelurahan hanya melihat laporan di kelurahannya; admin melihat
-    // seluruh kelurahan (kelurahanId null = tidak dibatasi).
-    $kelurahanId = $this->kelurahanId();
-
     // Query to get all reports with their latest status.
     // Laporan yang terhapus sengaja TIDAK ditampilkan di sini. Admin pun tidak
     // melihat data terhapus pada daftar e-panel, jadi keduanya harus sepakat:
     // bila publik ikut menampilkannya, akan lahir keadaan ganjil di mana warga
     // masih melihat sebuah laporan sementara admin tidak bisa menanganinya.
-    // Daftar hanya menampilkan nama kelurahan (lewat label_pelapor); pelapor
-    // & kecamatan tidak ditampilkan sehingga tidak perlu dimuat.
-    $query = HantuBanyuLaporan::with(['kelurahan:id,nama'])
-      ->when($kelurahanId, fn($q) => $q->where('hantu_banyu_laporan.kelurahan_id', $kelurahanId))
+    // Daftar tidak menampilkan relasi apa pun, jadi tidak ada yang dimuat.
+    $query = HantuBanyuLaporan::query()
       ->leftJoin('hantu_banyu_laporan_tindak_lanjut as tl', function ($join) use ($latestTindakLanjutIds) {
         $join->on('tl.laporan_id', '=', 'hantu_banyu_laporan.id')
           ->whereIn('tl.id', $latestTindakLanjutIds);
@@ -287,14 +215,6 @@ class HantuBanyuPengaduanGuestController extends Controller
     if ($request->filled('jenis_filter')) {
       $jenisFilter = $request->input('jenis_filter');
       $query->where('tl.jenis', $jenisFilter);
-    }
-
-    // Asal pembuat laporan: operator kelurahan atau admin UPTD.
-    $pelaporFilter = $request->input('pelapor_filter', '');
-    if (in_array($pelaporFilter, [self::TIPE_KELURAHAN, self::TIPE_ADMIN], true)) {
-      $query->where('hantu_banyu_laporan.dibuat_oleh_tipe', $pelaporFilter);
-    } else {
-      $pelaporFilter = '';
     }
 
     // Rentang tanggal laporan masuk. Batas akhir memakai satu hari penuh
@@ -341,7 +261,6 @@ class HantuBanyuPengaduanGuestController extends Controller
       'search_query' => $request->input('search_query', ''),
       'status_filter' => $request->input('status_filter', ''),
       'jenis_filter' => $request->input('jenis_filter', ''),
-      'pelapor_filter' => $pelaporFilter,
       'tanggal_dari' => $tanggalDari?->toDateString() ?? '',
       'tanggal_sampai' => $tanggalSampai?->toDateString() ?? '',
       'sort_option' => $sortOption,
@@ -380,10 +299,6 @@ class HantuBanyuPengaduanGuestController extends Controller
       // Sejalan dengan index(): laporan terhapus tidak dibuka untuk publik.
     ])->where('kode', $kode)->firstOrFail();
 
-    // Akun kelurahan hanya boleh membuka laporan di kelurahannya; admin bebas.
-    $kelurahanId = $this->kelurahanId();
-    abort_unless(!$kelurahanId || (int) $laporan->kelurahan_id === (int) $kelurahanId, 404);
-
     $page_title = "Detail Pengaduan Hantu Banyu";
     $page_subtitle = "Detail Laporan Hantu Banyu";
     $meta_description = "Detail laporan pengaduan Hantu Banyu Kota Samarinda";
@@ -401,7 +316,7 @@ class HantuBanyuPengaduanGuestController extends Controller
   {
     // Fetch the report with related data
     $laporan = HantuBanyuLaporan::with([
-      'pelapor.kelurahanAsal',
+      'pelapor',
       'kecamatan',
       'kelurahan',
       'foto',
@@ -417,16 +332,12 @@ class HantuBanyuPengaduanGuestController extends Controller
     // Generate the report URL for QR code
     $show_url = route('guest.hantu-banyu.pengaduan.show', ['kode' => $laporan->kode]);
 
-    // Asal kelurahan pelapor (mengikuti akun kelurahan saat laporan dibuat)
-    $kelurahan_akun = optional($laporan->pelapor->kelurahanAsal)->nama ?? '-';
-
     // Render the PDF view
     $html = view('guest.pages.hantu-banyu.pengaduan.pdf', [
       'laporan' => $laporan,
       'tanggal_laporan' => $tanggal_laporan,
       'waktu_laporan' => $waktu_laporan,
       'show_url' => $show_url,
-      'kelurahan_akun' => $kelurahan_akun,
     ])->render();
 
     // Generate PDF filename

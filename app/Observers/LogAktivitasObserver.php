@@ -179,17 +179,6 @@ class LogAktivitasObserver
       ];
     }
 
-    /** @var \App\Models\UserKelurahan|null $kelurahan */
-    $kelurahan = Auth::guard('kelurahan')->user();
-    if ($kelurahan) {
-      return [
-        'tipe' => 'kelurahan',
-        'id' => $kelurahan->id ?? null,
-        'nama' => $kelurahan->fullname ?? null,
-        'username' => $kelurahan->name ?? null,
-      ];
-    }
-
     // Tanpa pengguna terautentikasi: perintah artisan dan seeder dicatat
     // sebagai "sistem", sedangkan permintaan web tanpa login (mis. warga
     // mengirim pengaduan) dicatat sebagai "publik".

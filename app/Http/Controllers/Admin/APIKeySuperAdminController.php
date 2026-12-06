@@ -28,8 +28,8 @@ class APIKeySuperAdminController extends Controller
     ]);
   }
 
-  // Halaman "hantu-banyu" dan "akun-kelurahan" memakai kerangka Blade yang
-  // sama (admin.pages.super-admin.api-key.index/create) - lihat berkas itu.
+  // Halaman "hantu-banyu" memakai kerangka Blade umum
+  // (admin.pages.super-admin.api-key.index/create) - lihat berkas itu.
   // Jalan Peduli sengaja tidak ikut, tetap punya berkas Blade sendiri.
 
   public function indexHantuBanyu()
@@ -47,24 +47,6 @@ class APIKeySuperAdminController extends Controller
       'provider' => 'hantu-banyu',
       'page_title' => 'Buat API Key Hantu Banyu',
       'page_description' => 'Tambah API Key baru untuk mengakses API Hantu Banyu.',
-    ]);
-  }
-
-  public function indexAkunKelurahan()
-  {
-    return view('admin.pages.super-admin.api-key.index', [
-      'provider' => 'akun-kelurahan',
-      'page_title' => 'API Key Akun Kelurahan',
-      'page_description' => 'Kelola API Key yang digunakan untuk membaca dan memverifikasi akun kelurahan lewat API.',
-    ]);
-  }
-
-  public function createAkunKelurahan()
-  {
-    return view('admin.pages.super-admin.api-key.create', [
-      'provider' => 'akun-kelurahan',
-      'page_title' => 'Buat API Key Akun Kelurahan',
-      'page_description' => 'Tambah API Key baru untuk mengakses API akun kelurahan.',
     ]);
   }
 }

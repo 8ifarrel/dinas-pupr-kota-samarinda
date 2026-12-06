@@ -378,17 +378,6 @@
 
         
         <li>
-          <a class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100"
-            href="http://localhost/e-panel/super-admin/akun-kelurahan">
-            <i class="fa-solid fa-building-user"></i>
-            <span class="ms-3">
-              Akun Kelurahan
-            </span>
-          </a>
-        </li>
-
-        
-        <li>
           <button type="button"
             class="flex items-center w-full p-2 text-base text-gray-900 transition duration-75 rounded-lg group hover:bg-gray-100"
             aria-controls="dropdown-api-key" data-collapse-toggle="dropdown-api-key">
@@ -409,11 +398,6 @@
               <a href="http://localhost/e-panel/super-admin/api-key/hantu-banyu"
                 class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100">Hantu
                 Banyu</a>
-            </li>
-            <li>
-              <a href="http://localhost/e-panel/super-admin/api-key/akun-kelurahan"
-                class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100">Akun
-                Kelurahan</a>
             </li>
           </ul>
         </li>
@@ -485,15 +469,6 @@
         <label for="filterTanggalSampai" class="block text-xs font-medium text-gray-600 mb-1">sampai</label>
         <input type="date" id="filterTanggalSampai"
           class="h-10 border border-gray-300 text-gray-900 text-sm rounded-lg px-3 focus:ring-blue-500 focus:border-blue-500">
-      </div>
-      <div>
-        <label for="filterDibuatOleh" class="block text-xs font-medium text-gray-600 mb-1">Dibuat oleh</label>
-        <select id="filterDibuatOleh"
-          class="h-10 border border-gray-300 text-gray-900 text-sm rounded-lg px-3 focus:ring-blue-500 focus:border-blue-500">
-          <option value="">Semua pelapor</option>
-          <option value="kelurahan">Operator Kelurahan</option>
-          <option value="admin">Admin UPTD PSDI</option>
-        </select>
       </div>
 
       
@@ -591,7 +566,6 @@
           <tr>
             <th>No.</th>
             <th>Pelapor</th>
-            <th>Dibuat Oleh</th>
             <th>Lokasi</th>
             <th>Waktu Masuk</th>
             <th>Status Terkini</th>
@@ -603,15 +577,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0001</td>
               <td>Pelapor Uji 1</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Pahlawan</div>
                 <div class="text-xs text-gray-500">
@@ -644,15 +609,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0002</td>
               <td>Pelapor Uji 2</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidodadi
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Juanda</div>
                 <div class="text-xs text-gray-500">
@@ -685,15 +641,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0003</td>
               <td>Pelapor Uji 3</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidomulyo
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Antasari</div>
                 <div class="text-xs text-gray-500">
@@ -726,15 +673,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0004</td>
               <td>Pelapor Uji 4</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Pelita
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Siradj Salman</div>
                 <div class="text-xs text-gray-500">
@@ -767,15 +705,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0005</td>
               <td>Pelapor Uji 5</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan KH. Wahid Hasyim</div>
                 <div class="text-xs text-gray-500">
@@ -808,15 +737,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0006</td>
               <td>Pelapor Uji 6</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Karang Asam Ulu
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Gatot Subroto</div>
                 <div class="text-xs text-gray-500">
@@ -849,15 +769,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0007</td>
               <td>Pelapor Uji 7</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Air Putih
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Dr. Soetomo</div>
                 <div class="text-xs text-gray-500">
@@ -890,15 +801,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0008</td>
               <td>Pelapor Uji 8</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidodadi
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Agus Salim</div>
                 <div class="text-xs text-gray-500">
@@ -931,15 +833,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0009</td>
               <td>Pelapor Uji 9</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Basuki Rahmat</div>
                 <div class="text-xs text-gray-500">
@@ -972,15 +865,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0010</td>
               <td>Pelapor Uji 10</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Pelita
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Cendana</div>
                 <div class="text-xs text-gray-500">
@@ -1013,15 +897,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0011</td>
               <td>Pelapor Uji 11</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Loa Bakung
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Ahmad Yani</div>
                 <div class="text-xs text-gray-500">
@@ -1054,15 +929,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0012</td>
               <td>Pelapor Uji 12</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Karang Asam Ulu
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Pramuka</div>
                 <div class="text-xs text-gray-500">
@@ -1095,15 +961,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0013</td>
               <td>Pelapor Uji 13</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Suryanata</div>
                 <div class="text-xs text-gray-500">
@@ -1136,15 +993,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0014</td>
               <td>Pelapor Uji 14</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidodadi
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Merdeka</div>
                 <div class="text-xs text-gray-500">
@@ -1177,15 +1025,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0015</td>
               <td>Pelapor Uji 15</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidomulyo
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Lambung Mangkurat</div>
                 <div class="text-xs text-gray-500">
@@ -1218,15 +1057,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0016</td>
               <td>Pelapor Uji 16</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Pelita
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Pahlawan Gg. 15</div>
                 <div class="text-xs text-gray-500">
@@ -1259,15 +1089,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0017</td>
               <td>Pelapor Uji 17</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Juanda Gg. 16</div>
                 <div class="text-xs text-gray-500">
@@ -1300,15 +1121,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0018</td>
               <td>Pelapor Uji 18</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Karang Asam Ulu
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Antasari Gg. 17</div>
                 <div class="text-xs text-gray-500">
@@ -1341,15 +1153,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0019</td>
               <td>Pelapor Uji 19</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Air Putih
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Siradj Salman Gg. 18</div>
                 <div class="text-xs text-gray-500">
@@ -1382,15 +1185,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0020</td>
               <td>Pelapor Uji 20</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidodadi
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan KH. Wahid Hasyim Gg. 19</div>
                 <div class="text-xs text-gray-500">
@@ -1423,15 +1217,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0021</td>
               <td>Pelapor Uji 21</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Gatot Subroto Gg. 20</div>
                 <div class="text-xs text-gray-500">
@@ -1464,15 +1249,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0022</td>
               <td>Pelapor Uji 22</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Pelita
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Dr. Soetomo Gg. 21</div>
                 <div class="text-xs text-gray-500">
@@ -1505,15 +1281,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0023</td>
               <td>Pelapor Uji 23</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Loa Bakung
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Agus Salim Gg. 22</div>
                 <div class="text-xs text-gray-500">
@@ -1546,15 +1313,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0024</td>
               <td>Pelapor Uji 24</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Karang Asam Ulu
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Basuki Rahmat Gg. 23</div>
                 <div class="text-xs text-gray-500">
@@ -1587,15 +1345,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0025</td>
               <td>Pelapor Uji 25</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Cendana Gg. 24</div>
                 <div class="text-xs text-gray-500">
@@ -1628,15 +1377,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0026</td>
               <td>Pelapor Uji 26</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidodadi
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Ahmad Yani Gg. 25</div>
                 <div class="text-xs text-gray-500">
@@ -1669,15 +1409,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0027</td>
               <td>Pelapor Uji 27</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidomulyo
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Pramuka Gg. 26</div>
                 <div class="text-xs text-gray-500">
@@ -1710,15 +1441,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0028</td>
               <td>Pelapor Uji 28</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Pelita
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Suryanata Gg. 27</div>
                 <div class="text-xs text-gray-500">
@@ -1751,15 +1473,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0029</td>
               <td>Pelapor Uji 29</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Merdeka Gg. 28</div>
                 <div class="text-xs text-gray-500">
@@ -1792,15 +1505,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0030</td>
               <td>Pelapor Uji 30</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Karang Asam Ulu
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Lambung Mangkurat Gg. 29</div>
                 <div class="text-xs text-gray-500">
@@ -1833,15 +1537,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2026-0031</td>
               <td>Pelapor Uji 31</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Air Putih
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Pahlawan Gg. 30</div>
                 <div class="text-xs text-gray-500">
@@ -1874,15 +1569,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2025-0032</td>
               <td>Pelapor Uji 32</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Sidodadi
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Juanda Gg. 31</div>
                 <div class="text-xs text-gray-500">
@@ -1915,15 +1601,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2025-0033</td>
               <td>Pelapor Uji 33</td>
-              
-              <td data-tipe="admin">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                  <i
-                    class="fa-solid fa-user-shield fa-xs"></i>
-                  Admin UPTD PSDI
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Antasari Gg. 32</div>
                 <div class="text-xs text-gray-500">
@@ -1956,15 +1633,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2025-0034</td>
               <td>Pelapor Uji 34</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Pelita
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Siradj Salman Gg. 33</div>
                 <div class="text-xs text-gray-500">
@@ -1997,15 +1665,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2025-0035</td>
               <td>Pelapor Uji 35</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Loa Bakung
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan KH. Wahid Hasyim Gg. 34</div>
                 <div class="text-xs text-gray-500">
@@ -2038,15 +1697,6 @@
                                   <tr>
               <td class="whitespace-nowrap font-medium">HB-2025-0036</td>
               <td>Pelapor Uji 36</td>
-              
-              <td data-tipe="kelurahan">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                  <i
-                    class="fa-solid fa-building-user fa-xs"></i>
-                  Operator Kelurahan Karang Asam Ulu
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">Jalan Gatot Subroto Gg. 35</div>
                 <div class="text-xs text-gray-500">
@@ -2081,7 +1731,6 @@
           <tr>
             <th>No.</th>
             <th>Pelapor</th>
-            <th>Dibuat Oleh</th>
             <th>Lokasi</th>
             <th>Waktu Masuk</th>
             <th>Status Terkini</th>
@@ -2178,20 +1827,19 @@
   
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // Kolom: 0 No, 1 Pelapor, 2 Dibuat Oleh, 3 Lokasi, 4 Waktu Masuk,
-      //        5 Status, 6 Jenis, 7 Kelola
+      // Kolom: 0 No, 1 Pelapor, 2 Lokasi, 3 Waktu Masuk,
+      //        4 Status, 5 Jenis, 6 Kelola
       const tabel = $('#laporan').DataTable({
-        order: [[4, 'desc']],
+        order: [[3, 'desc']],
         columnDefs: [{
           orderable: false,
-          targets: [7]
+          targets: [6]
         }]
       });
 
-      // --- Penyaring tanggal masuk & asal pembuat laporan ---
+      // --- Penyaring tanggal masuk ---
       const inpDari = document.getElementById('filterTanggalDari');
       const inpSampai = document.getElementById('filterTanggalSampai');
-      const selDibuatOleh = document.getElementById('filterDibuatOleh');
 
       // Waktu masuk disimpan sebagai detik epoch di data-order milik selnya,
       // jadi perbandingannya tidak bergantung pada format tampilan.
@@ -2201,25 +1849,55 @@
         return isNaN(t.getTime()) ? null : Math.floor(t.getTime() / 1000);
       }
 
-      // Nilai (value) kotak centang yang tercentang untuk sebuah kelas.
-      function nilaiTercentang(kelas) {
-        return Array.from(document.querySelectorAll('.' + kelas + ':checked')).map(function(c) {
+      // Fungsi penyaring dipanggil sekali per baris pada setiap redraw. Isian
+      // penyaring tetap dibaca langsung tiap kali (tanpa querySelectorAll),
+      // tetapi tanggal & daftar centang hanya diolah ulang bila isiannya
+      // berubah - bukan diulang untuk setiap baris.
+      const elTabel = document.getElementById('laporan');
+      const kotakStatus = Array.from(document.querySelectorAll('.filterStatus'));
+      const kotakJenis = Array.from(document.querySelectorAll('.filterJenis'));
+      const tercentang = function(kotak) {
+        return kotak.filter(function(c) {
+          return c.checked;
+        }).map(function(c) {
           return c.value;
         });
+      };
+      let kunciPenyaring = null;
+      let penyaring = null;
+
+      function ambilPenyaring() {
+        const kunci = inpDari.value + '|' + inpSampai.value + '|' +
+          kotakStatus.map(function(c) {
+            return c.checked ? 1 : 0;
+          }).join('') + '|' + kotakJenis.map(function(c) {
+            return c.checked ? 1 : 0;
+          }).join('');
+
+        if (kunci !== kunciPenyaring) {
+          kunciPenyaring = kunci;
+          penyaring = {
+            dari: batasEpoch(inpDari.value, false),
+            sampai: batasEpoch(inpSampai.value, true),
+            status: tercentang(kotakStatus),
+            jenis: tercentang(kotakJenis),
+          };
+        }
+        return penyaring;
       }
 
       $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
-        if (settings.nTable !== document.getElementById('laporan')) return true;
+        if (settings.nTable !== elTabel) return true;
 
         const baris = tabel.row(dataIndex).node();
-        const dari = batasEpoch(inpDari.value, false);
-        const sampai = batasEpoch(inpSampai.value, true);
-        const tipe = selDibuatOleh.value;
-        const status = nilaiTercentang('filterStatus');
-        const jenis = nilaiTercentang('filterJenis');
+        const p = ambilPenyaring();
+        const dari = p.dari;
+        const sampai = p.sampai;
+        const status = p.status;
+        const jenis = p.jenis;
 
         if (dari !== null || sampai !== null) {
-          const selWaktu = baris.cells[4];
+          const selWaktu = baris.cells[3];
           const epoch = parseInt(selWaktu.getAttribute('data-order'), 10);
           if (!isNaN(epoch)) {
             if (dari !== null && epoch < dari) return false;
@@ -2227,14 +1905,13 @@
           }
         }
 
-        if (tipe && baris.cells[2].getAttribute('data-tipe') !== tipe) return false;
-        if (status.length && status.indexOf(baris.cells[5].getAttribute('data-status')) === -1) return false;
-        if (jenis.length && jenis.indexOf(baris.cells[6].getAttribute('data-jenis')) === -1) return false;
+        if (status.length && status.indexOf(baris.cells[4].getAttribute('data-status')) === -1) return false;
+        if (jenis.length && jenis.indexOf(baris.cells[5].getAttribute('data-jenis')) === -1) return false;
 
         return true;
       });
 
-      [inpDari, inpSampai, selDibuatOleh].forEach(function(el) {
+      [inpDari, inpSampai].forEach(function(el) {
         el.addEventListener('change', function() {
           tabel.draw();
         });
@@ -2288,7 +1965,6 @@
       document.getElementById('btnResetFilter').addEventListener('click', function() {
         inpDari.value = '';
         inpSampai.value = '';
-        selDibuatOleh.value = '';
         multifilters.forEach(function(mf) {
           mf.reset();
         });

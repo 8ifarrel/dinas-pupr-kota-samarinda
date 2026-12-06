@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Guest;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\HantuBanyuLaporan;
-use App\Models\UserKelurahan;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class HantuBanyuPetaSebaranGuestController extends Controller
@@ -22,16 +20,10 @@ class HantuBanyuPetaSebaranGuestController extends Controller
       ->select(DB::raw('MAX(id) as id'))
       ->groupBy('laporan_id');
 
-    // Setiap akun kelurahan hanya melihat laporan di kelurahannya.
-    // Akun kelurahan hanya melihat sebaran di wilayahnya; admin melihat semua.
-    $akunKelurahan = Auth::guard('kelurahan')->user();
-    $kelurahanId = $akunKelurahan instanceof UserKelurahan ? (int) $akunKelurahan->kelurahan_id : null;
-
     // Query laporan dengan status & jenis terbaru. Seluruh hasil ikut
     // dikirim sebagai JSON ke peramban, jadi hanya kolom yang dibaca JS peta
     // yang diambil (bukan seluruh kolom + riwayat tindak lanjut).
     $laporan = HantuBanyuLaporan::with(['kecamatan:id,nama', 'kelurahan:id,nama'])
-      ->when($kelurahanId, fn($q) => $q->where('hantu_banyu_laporan.kelurahan_id', $kelurahanId))
       ->leftJoin('hantu_banyu_laporan_tindak_lanjut as tl', function ($join) use ($latestTindakLanjutIds) {
         $join->on('tl.laporan_id', '=', 'hantu_banyu_laporan.id')
           ->whereIn('tl.id', $latestTindakLanjutIds);

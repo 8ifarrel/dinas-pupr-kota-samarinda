@@ -107,22 +107,6 @@
                     </div>
 
                     <div>
-                      <label for="pelapor_filter" class="block font-medium text-gray-700 mb-1">
-                        Pelapor
-                      </label>
-                      <select id="pelapor_filter" name="pelapor_filter"
-                        class="block w-full pl-3 pr-10 py-3 border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md shadow-sm text-base">
-                        <option value="" {{ $pelapor_filter === '' ? 'selected' : '' }}>Semua Pelapor</option>
-                        <option value="kelurahan" {{ $pelapor_filter === 'kelurahan' ? 'selected' : '' }}>
-                          Operator Kelurahan
-                        </option>
-                        <option value="admin" {{ $pelapor_filter === 'admin' ? 'selected' : '' }}>
-                          {{ \App\Models\HantuBanyuLaporan::LABEL_ADMIN }}
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
                       <span class="block font-medium text-gray-700 mb-1">Tanggal Pengaduan</span>
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -291,10 +275,6 @@
                       class="px-1.5 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Jenis
                     </th>
-                    <th scope="col"
-                      class="px-1.5 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Pelapor
-                    </th>
                     <th scope="col" class="relative pl-1.5 pr-3 py-2 w-px whitespace-nowrap">
                       <span class="sr-only">Detail</span>
                     </th>
@@ -353,16 +333,6 @@
                           {{ $item->jenis === 'darurat' ? 'Darurat' : '' }}
                           {{ $item->jenis === 'biasa' ? 'Biasa' : '' }}
                           {{ $item->jenis === 'rutin' ? 'Rutin' : '' }}
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        {{-- Asal pembuat laporan: operator kelurahan setempat atau admin UPTD. --}}
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          {{ $item->dibuat_oleh_tipe === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700' }}">
-                          <i
-                            class="fa-solid {{ $item->dibuat_oleh_tipe === 'admin' ? 'fa-user-shield' : 'fa-building-user' }} fa-xs"></i>
-                          {{ $item->label_pelapor }}
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
@@ -452,12 +422,6 @@
                             {{ $item->jenis === 'darurat' ? 'Darurat' : '' }}
                             {{ $item->jenis === 'biasa' ? 'Biasa' : '' }}
                             {{ $item->jenis === 'rutin' ? 'Rutin' : '' }}
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium {{ $item->dibuat_oleh_tipe === 'admin' ? 'text-amber-800' : 'text-slate-700' }}">
-                            {{ $item->label_pelapor }}
                           </dd>
 
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>

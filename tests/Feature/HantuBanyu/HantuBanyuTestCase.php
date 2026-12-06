@@ -68,9 +68,10 @@ abstract class HantuBanyuTestCase extends TestCase
     return $this->actingAs(\App\Models\User::find($this->akun['admin_biasa_id']), 'web');
   }
 
-  protected function sebagaiKelurahan(): static
+  /** Pengunjung publik tanpa login - tidak ada yang perlu disiapkan. */
+  protected function sebagaiPublik(): static
   {
-    return $this->actingAs(\App\Models\UserKelurahan::find($this->akun['kelurahan_user_id']), 'kelurahan');
+    return $this;
   }
 
   /** Jalankan $aksi sambil menghitung query yang dieksekusi. */

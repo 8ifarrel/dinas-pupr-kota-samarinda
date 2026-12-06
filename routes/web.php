@@ -44,8 +44,6 @@ use App\Http\Controllers\Guest\KebijakanPrivasiGuestController;
 use App\Http\Controllers\Guest\JalanPeduliLaporanGuestController;
 use App\Http\Controllers\Guest\HantuBanyuPengaduanGuestController;
 use App\Http\Controllers\Guest\HantuBanyuPetaSebaranGuestController;
-use App\Http\Controllers\Guest\LoginKelurahanGuestController;
-use App\Http\Controllers\Guest\AkunKelurahanGuestController;
 
 use App\Http\Middleware\RecordStatistikPengunjung;
 
@@ -241,64 +239,37 @@ Route::get('drainase-irigasi/{sisa?}', function (?string $sisa = null) {
 
 Route::prefix('hantu-banyu')->group(function () {
   /**
-   * Login Akun Kelurahan
-   *
-   * Seluruh fitur Drainase dan Irigasi (termasuk halaman beranda) hanya
-   * dapat diakses setelah login menggunakan akun kelurahan.
+   * Fitur Drainase dan Irigasi - terbuka untuk publik tanpa login.
    */
-  Route::middleware(['guest.kelurahan'])->group(function () {
-    Route::get('/login', [LoginKelurahanGuestController::class, 'index'])
-      ->name('guest.hantu-banyu.login.index');
-    Route::post('/login', [LoginKelurahanGuestController::class, 'login'])
-      ->middleware('throttle:10,1')
-      ->name('guest.hantu-banyu.login');
-  });
+  Route::get('/', [HantuBanyuGuestController::class, 'index'])
+    ->name('guest.hantu-banyu.index');
 
-  Route::post('/logout', [LoginKelurahanGuestController::class, 'logout'])
-    ->name('guest.hantu-banyu.logout');
+  // Membuat laporan adalah aksi pengelolaan: hanya admin unit pemilik
+  // layanan dan super admin. Pengunjung lain tetap bisa melihat seluruh
+  // halaman lain.
+  Route::get('/pengaduan/buat', [HantuBanyuPengaduanGuestController::class, 'create'])
+    ->middleware('hantu-banyu.kelola')
+    ->name('guest.hantu-banyu.pengaduan.create');
+  Route::post('/pengaduan/kirim', [HantuBanyuPengaduanGuestController::class, 'store'])
+    ->middleware('hantu-banyu.kelola')
+    ->name('guest.hantu-banyu.pengaduan.store');
 
-  /**
-   * Fitur Drainase dan Irigasi (wajib login akun kelurahan)
-   */
-  Route::middleware(['auth.kelurahan'])->group(function () {
-    Route::get('/', [HantuBanyuGuestController::class, 'index'])
-      ->name('guest.hantu-banyu.index');
+  Route::get('/pengaduan/bukti-pengaduan/{kode}', [HantuBanyuPengaduanGuestController::class, 'pdf'])
+    ->middleware('validate.signed.access')
+    ->name('guest.hantu-banyu.pengaduan.pdf');
 
-    /**
-     * Kelola Akun Kelurahan
-     */
-    Route::get('/akun', [AkunKelurahanGuestController::class, 'edit'])
-      ->name('guest.hantu-banyu.akun.edit');
-    Route::put('/akun', [AkunKelurahanGuestController::class, 'update'])
-      ->name('guest.hantu-banyu.akun.update');
+  Route::get('/pengaduan/hasil/{kode}', [HantuBanyuPengaduanGuestController::class, 'result'])
+    ->middleware('validate.signed.access')
+    ->name('guest.hantu-banyu.pengaduan.result');
 
-    // Membuat laporan adalah aksi pengelolaan: akun kelurahan boleh (di
-    // wilayahnya sendiri), tapi dari sisi admin hanya unit pemilik layanan
-    // dan super admin. Admin lain tetap bisa melihat seluruh halaman lain.
-    Route::get('/pengaduan/buat', [HantuBanyuPengaduanGuestController::class, 'create'])
-      ->middleware('hantu-banyu.kelola')
-      ->name('guest.hantu-banyu.pengaduan.create');
-    Route::post('/pengaduan/kirim', [HantuBanyuPengaduanGuestController::class, 'store'])
-      ->middleware('hantu-banyu.kelola')
-      ->name('guest.hantu-banyu.pengaduan.store');
+  Route::get('/pengaduan/lihat', [HantuBanyuPengaduanGuestController::class, 'index'])
+    ->name('guest.hantu-banyu.pengaduan.index');
 
-    Route::get('/pengaduan/bukti-pengaduan/{kode}', [HantuBanyuPengaduanGuestController::class, 'pdf'])
-      ->middleware('validate.signed.access')
-      ->name('guest.hantu-banyu.pengaduan.pdf');
+  Route::get('/pengaduan/lihat/{kode}', [HantuBanyuPengaduanGuestController::class, 'show'])
+    ->name('guest.hantu-banyu.pengaduan.show');
 
-    Route::get('/pengaduan/hasil/{kode}', [HantuBanyuPengaduanGuestController::class, 'result'])
-      ->middleware('validate.signed.access')
-      ->name('guest.hantu-banyu.pengaduan.result');
-
-    Route::get('/pengaduan/lihat', [HantuBanyuPengaduanGuestController::class, 'index'])
-      ->name('guest.hantu-banyu.pengaduan.index');
-
-    Route::get('/pengaduan/lihat/{kode}', [HantuBanyuPengaduanGuestController::class, 'show'])
-      ->name('guest.hantu-banyu.pengaduan.show');
-
-    Route::get('/peta-sebaran', [HantuBanyuPetaSebaranGuestController::class, 'index'])
-      ->name('guest.hantu-banyu.peta-sebaran.index');
-  });
+  Route::get('/peta-sebaran', [HantuBanyuPetaSebaranGuestController::class, 'index'])
+    ->name('guest.hantu-banyu.peta-sebaran.index');
 });
 
 /**
@@ -355,7 +326,6 @@ use App\Http\Controllers\Admin\HantuBanyuPemeriksaanBerkalaAdminController;
 use App\Http\Controllers\Admin\HantuBanyuStatistikLaporanAdminController;
 
 use App\Http\Controllers\Admin\AkunAdminSuperAdminController;
-use App\Http\Controllers\Admin\AkunKelurahanSuperAdminController;
 use App\Http\Controllers\Admin\LogSuperAdminController;
 
 Route::prefix('e-panel')->middleware([BlockSearchEngines::class])->group(function () {
@@ -392,30 +362,6 @@ Route::prefix('e-panel')->middleware([BlockSearchEngines::class])->group(functio
         });
 
         /**
-         * Akun Kelurahan
-         *
-         * Berada di level super admin karena akun kelurahan dipakai bersama
-         * lintas fitur, bukan milik salah satu fitur saja.
-         */
-        Route::prefix('akun-kelurahan')->group(function () {
-          Route::get('/', [AkunKelurahanSuperAdminController::class, 'index'])
-            ->name('admin.super.akun-kelurahan.index');
-          Route::get('/create', [AkunKelurahanSuperAdminController::class, 'create'])
-            ->name('admin.super.akun-kelurahan.create');
-          Route::post('/store', [AkunKelurahanSuperAdminController::class, 'store'])
-            ->name('admin.super.akun-kelurahan.store');
-          Route::get('/edit/{id}', [AkunKelurahanSuperAdminController::class, 'edit'])
-            ->whereNumber('id')
-            ->name('admin.super.akun-kelurahan.edit');
-          Route::put('/update/{id}', [AkunKelurahanSuperAdminController::class, 'update'])
-            ->whereNumber('id')
-            ->name('admin.super.akun-kelurahan.update');
-          Route::delete('/delete/{id}', [AkunKelurahanSuperAdminController::class, 'destroy'])
-            ->whereNumber('id')
-            ->name('admin.super.akun-kelurahan.destroy');
-        });
-
-        /**
          * API Key
          */
         Route::prefix('api-key')->group(function () {
@@ -431,13 +377,6 @@ Route::prefix('e-panel')->middleware([BlockSearchEngines::class])->group(functio
               ->name('admin.super.api-key.hantu-banyu.index');
             Route::get('/create', [APIKeySuperAdminController::class, 'createHantuBanyu'])
               ->name('admin.super.api-key.hantu-banyu.create');
-          });
-
-          Route::prefix('akun-kelurahan')->group(function () {
-            Route::get('/', [APIKeySuperAdminController::class, 'indexAkunKelurahan'])
-              ->name('admin.super.api-key.akun-kelurahan.index');
-            Route::get('/create', [APIKeySuperAdminController::class, 'createAkunKelurahan'])
-              ->name('admin.super.api-key.akun-kelurahan.create');
           });
         });
 
@@ -534,7 +473,7 @@ Route::prefix('e-panel')->middleware([BlockSearchEngines::class])->group(functio
        *
        * Berdiri sendiri dari pengaduan warga di atas: ini catatan patroli/
        * pemeriksaan rutin internal UPTD PSDI, murni kebutuhan e-panel -
-       * tidak ada bagian dari fitur ini yang tampil di sisi guest/kelurahan.
+       * tidak ada bagian dari fitur ini yang tampil di sisi guest.
        */
       Route::prefix('pemeriksaan-berkala')->group(function () {
         Route::get('/', [HantuBanyuPemeriksaanBerkalaAdminController::class, 'index'])

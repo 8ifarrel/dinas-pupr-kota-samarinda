@@ -67,13 +67,6 @@ async function loginAdmin(page) {
   await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.$eval('form', (f) => f.submit())]);
 }
 
-async function loginKelurahan(page) {
-  await page.goto(BASE + '/hantu-banyu/login', { waitUntil: 'domcontentloaded' });
-  await page.type('input[name=name]', 'air_putih');
-  await page.type('input[name=password]', PASSWORD);
-  await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), page.$eval('form', (f) => f.submit())]);
-}
-
 async function ujiPeta(page) {
   await page.goto(BASE + '/hantu-banyu/peta-sebaran', { waitUntil: 'networkidle2' });
   await page.waitForFunction(() => typeof markerLayer !== 'undefined' && document.getElementById('search-nama-jalan'));
@@ -138,8 +131,6 @@ async function ujiTabelAdmin(page) {
   hasil.dari = await baris();
   await isi('filterTanggalSampai', '2026-08-31');
   hasil.rentang = await baris();
-  await isi('filterDibuatOleh', 'kelurahan');
-  hasil.kelurahan = await baris();
   await centang('.filterStatus[value="selesai"]');
   await centang('.filterStatus[value="pending"]');
   hasil.status = await baris();
@@ -148,9 +139,8 @@ async function ujiTabelAdmin(page) {
   hasil.teksMultifilter = await page.evaluate(() => Array.from(document.querySelectorAll('[data-multifilter-teks]')).map((e) => e.textContent.trim()));
   await page.$eval('#btnResetFilter', (b) => b.click());
   hasil.reset = await baris();
-  await isi('filterDibuatOleh', 'admin');
   await page.evaluate(() => $('#laporan').DataTable().search('Juanda').draw());
-  hasil.cariDanAdmin = await baris();
+  hasil.cari = await baris();
   hasil.info = await page.$eval('.dt-info, .dataTables_info', (e) => e.textContent.trim()).catch(() => null);
 
   // Waktu redraw dengan semua filter aktif (metrik, bukan pembanding).
@@ -274,14 +264,12 @@ async function ujiStatistik(page, url) {
     hasil.statistikEpanel = await ujiStatistik(admin.page, '/e-panel/hantu-banyu/statistik-laporan');
     hasil.galatJsAdmin = admin.galat;
 
+    // Pengunjung publik tanpa login.
     const ctx = await browser.createBrowserContext();
-    const kel = await siapkanHalaman(ctx);
-    await loginKelurahan(kel.page);
-    hasil.petaKelurahan = await ujiPeta(kel.page);
-    hasil.autocompletePengaduanKelurahan = await ujiAutocomplete(kel.page, '/hantu-banyu/pengaduan/buat',
-      { jalan: 'laporan__nama_jalan', ul: 'nama-jalan-autocomplete' });
-    hasil.statistikKelurahan = await ujiStatistik(kel.page, '/hantu-banyu');
-    hasil.galatJsKelurahan = kel.galat;
+    const publik = await siapkanHalaman(ctx);
+    hasil.petaPublik = await ujiPeta(publik.page);
+    hasil.statistikPublik = await ujiStatistik(publik.page, '/hantu-banyu');
+    hasil.galatJsPublik = publik.galat;
   } finally {
     await browser.close();
   }

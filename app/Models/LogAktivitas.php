@@ -47,7 +47,6 @@ class LogAktivitas extends Model
   public const PELAKU_TIPE = [
     'super_admin' => 'Super Admin',
     'admin' => 'Admin',
-    'kelurahan' => 'Akun Kelurahan',
     'publik' => 'Pengunjung Publik',
     'sistem' => 'Sistem',
   ];

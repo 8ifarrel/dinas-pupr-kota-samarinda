@@ -178,8 +178,7 @@ class HantuBanyuSeeder extends Seeder
       return;
     }
 
-    // Dipakai untuk sebagian laporan contoh yang berasal dari admin UPTD.
-    // Boleh kosong (mis. database tanpa akun admin) - kolomnya nullable.
+    // Dicatat sebagai pembuat seluruh laporan contoh. Boleh kosong (mis. database tanpa akun admin) - kolomnya nullable.
     $this->adminId = DB::table('users')->orderBy('id')->value('id');
 
     $totalKelurahan = $kelurahanList->count();
@@ -361,11 +360,6 @@ class HantuBanyuSeeder extends Seeder
 
     $pelaporId = DB::table('hantu_banyu_pelapor')->insertGetId([
       'nama_lengkap' => $namaPelapor,
-      // Kelurahan asal pelapor sengaja disamakan dengan lokasi laporan -
-      // mencerminkan aturan akun kelurahan: hanya boleh melapor di
-      // kelurahannya sendiri, dan kelurahan tersebut sudah diverifikasi
-      // lewat reverse-geocode titiknya (lihat titikUntukKelurahan()).
-      'kelurahan_asal_id' => $wilayah->kelurahan_id,
       'alamat' => 'RT ' . $rt . ', Kelurahan ' . $wilayah->kelurahan_nama . ', Samarinda',
       'nomor_telepon' => $telepon,
       'created_at' => $dilaporkan,
@@ -377,12 +371,7 @@ class HantuBanyuSeeder extends Seeder
     $laporanId = DB::table('hantu_banyu_laporan')->insertGetId([
       'kode' => $kode,
       'pelapor_id' => $pelaporId,
-      // Sebagian kecil laporan dicatat sebagai buatan admin UPTD, bukan
-      // operator kelurahan - supaya kolom & filter "Pelapor" punya kedua
-      // macam data untuk diuji. Pemilihannya tetap (bukan acak) agar hasil
-      // seed bisa diulang dengan isi yang sama.
-      'dibuat_oleh_tipe' => $globalIndex % 9 === 0 ? 'admin' : 'kelurahan',
-      'dibuat_oleh_user_id' => $globalIndex % 9 === 0 ? $this->adminId : null,
+      'dibuat_oleh_user_id' => $this->adminId,
       'nama_jalan' => $titik['jalan'],
       'kecamatan_id' => $wilayah->kecamatan_id,
       'kelurahan_id' => $wilayah->kelurahan_id,

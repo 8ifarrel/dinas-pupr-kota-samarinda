@@ -5,8 +5,7 @@
            Nomor pengaduan: HB-2026-0007 • Waktu masuk: 07 August 2026 (03:18)
 
 DATA PELAPOR      : Pelapor Uji 7
-Nama Lengkap      : Air Putih
-Asal Kelurahan    : RT 7, Samarinda
+Nama Lengkap      : RT 7, Samarinda
 Alamat            : 081203047514
 Nomor Telepon
 

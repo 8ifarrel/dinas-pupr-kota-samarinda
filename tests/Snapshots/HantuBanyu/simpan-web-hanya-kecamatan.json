@@ -16,7 +16,7 @@
     "laporan_baru": [
         {
             "kode": "HB-2026-0038",
-            "dibuat_oleh_tipe": "kelurahan",
+            "dibuat_oleh_user_id": 1,
             "kecamatan_id": 1,
             "kelurahan_id": 1,
             "latitude": "-0.5200000",
@@ -24,7 +24,7 @@
         },
         {
             "kode": "HB-2026-0039",
-            "dibuat_oleh_tipe": "kelurahan",
+            "dibuat_oleh_user_id": 1,
             "kecamatan_id": 1,
             "kelurahan_id": 1,
             "latitude": "-0.5200000",

@@ -54,8 +54,7 @@
       </button>
     </div>
 
-    {{-- Penyaring sisi-peramban terhadap baris tabel yang sudah dimuat:
-         rentang tanggal masuk dan asal pembuat laporan. --}}
+    {{-- Penyaring sisi-peramban terhadap baris tabel yang sudah dimuat. --}}
     <div class="flex flex-wrap items-end gap-3 mb-4">
       <div>
         <label for="filterTanggalDari" class="block text-xs font-medium text-gray-600 mb-1">Masuk dari</label>
@@ -66,15 +65,6 @@
         <label for="filterTanggalSampai" class="block text-xs font-medium text-gray-600 mb-1">sampai</label>
         <input type="date" id="filterTanggalSampai"
           class="h-10 border border-gray-300 text-gray-900 text-sm rounded-lg px-3 focus:ring-blue-500 focus:border-blue-500">
-      </div>
-      <div>
-        <label for="filterDibuatOleh" class="block text-xs font-medium text-gray-600 mb-1">Dibuat oleh</label>
-        <select id="filterDibuatOleh"
-          class="h-10 border border-gray-300 text-gray-900 text-sm rounded-lg px-3 focus:ring-blue-500 focus:border-blue-500">
-          <option value="">Semua pelapor</option>
-          <option value="kelurahan">Operator Kelurahan</option>
-          <option value="admin">{{ \App\Models\HantuBanyuLaporan::LABEL_ADMIN }}</option>
-        </select>
       </div>
 
       {{-- Penyaring multi-pilih: satu baris terpilih menyaring baris yang
@@ -114,7 +104,6 @@
           <tr>
             <th>No.</th>
             <th>Pelapor</th>
-            <th>Dibuat Oleh</th>
             <th>Lokasi</th>
             <th>Waktu Masuk</th>
             <th>Status Terkini</th>
@@ -131,15 +120,6 @@
             <tr>
               <td class="whitespace-nowrap font-medium">{{ $item->kode }}</td>
               <td>{{ $item->pelapor->nama_lengkap ?? '-' }}</td>
-              {{-- data-tipe dipakai penyaring "Dibuat oleh" di atas tabel. --}}
-              <td data-tipe="{{ $item->dibuat_oleh_tipe }}">
-                <span
-                  class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium {{ $item->dibuat_oleh_tipe === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700' }}">
-                  <i
-                    class="fa-solid {{ $item->dibuat_oleh_tipe === 'admin' ? 'fa-user-shield' : 'fa-building-user' }} fa-xs"></i>
-                  {{ $item->label_pelapor }}
-                </span>
-              </td>
               <td>
                 <div class="font-medium text-gray-900">{{ $item->nama_jalan }}</div>
                 <div class="text-xs text-gray-500">
@@ -179,7 +159,6 @@
           <tr>
             <th>No.</th>
             <th>Pelapor</th>
-            <th>Dibuat Oleh</th>
             <th>Lokasi</th>
             <th>Waktu Masuk</th>
             <th>Status Terkini</th>
@@ -282,20 +261,19 @@
 @section('document.end')
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // Kolom: 0 No, 1 Pelapor, 2 Dibuat Oleh, 3 Lokasi, 4 Waktu Masuk,
-      //        5 Status, 6 Jenis, 7 Kelola
+      // Kolom: 0 No, 1 Pelapor, 2 Lokasi, 3 Waktu Masuk,
+      //        4 Status, 5 Jenis, 6 Kelola
       const tabel = $('#laporan').DataTable({
-        order: [[4, 'desc']],
+        order: [[3, 'desc']],
         columnDefs: [{
           orderable: false,
-          targets: [7]
+          targets: [6]
         }]
       });
 
-      // --- Penyaring tanggal masuk & asal pembuat laporan ---
+      // --- Penyaring tanggal masuk ---
       const inpDari = document.getElementById('filterTanggalDari');
       const inpSampai = document.getElementById('filterTanggalSampai');
-      const selDibuatOleh = document.getElementById('filterDibuatOleh');
 
       // Waktu masuk disimpan sebagai detik epoch di data-order milik selnya,
       // jadi perbandingannya tidak bergantung pada format tampilan.
@@ -323,7 +301,7 @@
       let penyaring = null;
 
       function ambilPenyaring() {
-        const kunci = inpDari.value + '|' + inpSampai.value + '|' + selDibuatOleh.value + '|' +
+        const kunci = inpDari.value + '|' + inpSampai.value + '|' +
           kotakStatus.map(function(c) {
             return c.checked ? 1 : 0;
           }).join('') + '|' + kotakJenis.map(function(c) {
@@ -335,7 +313,6 @@
           penyaring = {
             dari: batasEpoch(inpDari.value, false),
             sampai: batasEpoch(inpSampai.value, true),
-            tipe: selDibuatOleh.value,
             status: tercentang(kotakStatus),
             jenis: tercentang(kotakJenis),
           };
@@ -350,12 +327,11 @@
         const p = ambilPenyaring();
         const dari = p.dari;
         const sampai = p.sampai;
-        const tipe = p.tipe;
         const status = p.status;
         const jenis = p.jenis;
 
         if (dari !== null || sampai !== null) {
-          const selWaktu = baris.cells[4];
+          const selWaktu = baris.cells[3];
           const epoch = parseInt(selWaktu.getAttribute('data-order'), 10);
           if (!isNaN(epoch)) {
             if (dari !== null && epoch < dari) return false;
@@ -363,14 +339,13 @@
           }
         }
 
-        if (tipe && baris.cells[2].getAttribute('data-tipe') !== tipe) return false;
-        if (status.length && status.indexOf(baris.cells[5].getAttribute('data-status')) === -1) return false;
-        if (jenis.length && jenis.indexOf(baris.cells[6].getAttribute('data-jenis')) === -1) return false;
+        if (status.length && status.indexOf(baris.cells[4].getAttribute('data-status')) === -1) return false;
+        if (jenis.length && jenis.indexOf(baris.cells[5].getAttribute('data-jenis')) === -1) return false;
 
         return true;
       });
 
-      [inpDari, inpSampai, selDibuatOleh].forEach(function(el) {
+      [inpDari, inpSampai].forEach(function(el) {
         el.addEventListener('change', function() {
           tabel.draw();
         });
@@ -424,7 +399,6 @@
       document.getElementById('btnResetFilter').addEventListener('click', function() {
         inpDari.value = '';
         inpSampai.value = '';
-        selDibuatOleh.value = '';
         multifilters.forEach(function(mf) {
           mf.reset();
         });

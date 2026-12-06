@@ -11,9 +11,8 @@ use Illuminate\Support\Facades\Log;
  * Menentukan bolehkah akun yang sedang login MENGELOLA Hantu Banyu - yaitu
  * membuat laporan dan memperbarui tindak lanjutnya.
  *
- * Melihat isi Hantu Banyu terbuka untuk seluruh admin - itu memang informasi
- * lintas unit. Yang dibatasi di sini hanya hak mengubahnya:
- *  - akun kelurahan: boleh, tapi tetap terkunci di wilayahnya sendiri
+ * Melihat isi Hantu Banyu terbuka untuk publik. Yang dibatasi di sini hanya
+ * hak mengubahnya:
  *  - super admin: boleh (memang berwenang atas segalanya)
  *  - admin lain: hanya yang bernaung di unit pemilik layanan ini
  *
@@ -28,10 +27,6 @@ class OtorisasiPengelola
 
   public function bolehKelola(): bool
   {
-    if (Auth::guard('kelurahan')->check()) {
-      return true;
-    }
-
     $user = Auth::guard('web')->user();
 
     if (!$user instanceof User) {

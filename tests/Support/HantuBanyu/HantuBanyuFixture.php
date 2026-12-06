@@ -47,7 +47,7 @@ class HantuBanyuFixture
   /**
    * @param  int  $jumlahLaporan  jumlah laporan aktif (belum termasuk 1 laporan terhapus)
    * @param  string|null  $publicRoot  bila diisi, berkas foto dibuat di {$publicRoot}/storage/...
-   * @return array{admin_id:int,admin_biasa_id:int,kelurahan_user_id:int,kelurahan_id:int}
+   * @return array{admin_id:int,admin_biasa_id:int}
    */
   public static function seed(int $jumlahLaporan = 36, ?string $publicRoot = null, int $jumlahPemeriksaan = 14): array
   {
@@ -76,10 +76,6 @@ class HantuBanyuFixture
       'id' => 2, 'fullname' => 'Admin Biasa', 'name' => 'admin_biasa', 'password' => Hash::make(self::PASSWORD),
       'is_super_admin' => 0, 'created_at' => $now, 'updated_at' => $now,
     ]);
-    $kelurahanUserId = DB::table('users_kelurahan')->insertGetId([
-      'id' => 1, 'kelurahan_id' => 1, 'fullname' => 'Operator Air Putih', 'name' => 'air_putih',
-      'password' => Hash::make(self::PASSWORD), 'created_at' => $now, 'updated_at' => $now,
-    ]);
 
     self::$idTl = 0;
     self::$idFoto = ['hantu_banyu_laporan_foto' => 0, 'hantu_banyu_laporan_tindak_lanjut_foto' => 0];
@@ -98,8 +94,6 @@ class HantuBanyuFixture
     return [
       'admin_id' => $adminId,
       'admin_biasa_id' => $adminBiasaId,
-      'kelurahan_user_id' => $kelurahanUserId,
-      'kelurahan_id' => 1,
     ];
   }
 
@@ -111,12 +105,10 @@ class HantuBanyuFixture
     // sehingga rentangnya melewati pergantian tahun.
     $masuk = $i === 0 ? $now->copy()->setTime(8, 15) : $now->copy()->subDays($i * 9)->subHours($i * 5 % 24)->subMinutes($i * 7 % 60);
     $kode = sprintf('HB-%d-%04d', $masuk->year, $i + 1);
-    $admin = $i % 4 === 0;
 
     $pelaporId = DB::table('hantu_banyu_pelapor')->insertGetId([
       'id' => $i + 1,
       'nama_lengkap' => 'Pelapor Uji ' . ($i + 1),
-      'kelurahan_asal_id' => $kelurahanId,
       'alamat' => 'RT ' . (($i % 12) + 1) . ', Samarinda',
       'nomor_telepon' => '0812' . str_pad((string) (3000000 + $i * 7919), 8, '0', STR_PAD_LEFT),
       'created_at' => $masuk, 'updated_at' => $masuk,
@@ -126,8 +118,7 @@ class HantuBanyuFixture
       'id' => $i + 1,
       'kode' => $kode,
       'pelapor_id' => $pelaporId,
-      'dibuat_oleh_tipe' => $admin ? 'admin' : 'kelurahan',
-      'dibuat_oleh_user_id' => $admin ? $adminId : null,
+      'dibuat_oleh_user_id' => $adminId,
       'nama_jalan' => self::JALAN[$i % count(self::JALAN)] . ($i >= count(self::JALAN) ? ' Gg. ' . $i : ''),
       'kecamatan_id' => $kecamatanId,
       'kelurahan_id' => $kelurahanId,

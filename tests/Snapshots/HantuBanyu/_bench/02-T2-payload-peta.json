@@ -71,22 +71,6 @@
             "puncak_memori_mb": 21.35,
             "query": 5,
             "ukuran_kb": 36.3
-        },
-        "peta-sebaran (kelurahan)": {
-            "status": 200,
-            "ms_median": 32.8,
-            "ms_min": 31.6,
-            "puncak_memori_mb": 0.97,
-            "query": 6,
-            "ukuran_kb": 122.8
-        },
-        "statistik publik (kelurahan)": {
-            "status": 200,
-            "ms_median": 49.6,
-            "ms_min": 47.5,
-            "puncak_memori_mb": 2.95,
-            "query": 10,
-            "ukuran_kb": 169
         }
     }
 }

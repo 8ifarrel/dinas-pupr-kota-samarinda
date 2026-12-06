@@ -20,7 +20,7 @@ return new class extends Migration
       $table->id();
 
       // ---- Pelaku ----
-      $table->string('pelaku_tipe', 20);           // super_admin | admin | kelurahan | publik | sistem
+      $table->string('pelaku_tipe', 20);           // super_admin | admin | publik | sistem
       $table->unsignedBigInteger('pelaku_id')->nullable();
       $table->string('pelaku_nama', 255)->nullable();
       $table->string('pelaku_username', 255)->nullable();

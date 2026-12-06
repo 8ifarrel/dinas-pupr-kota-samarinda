@@ -16,10 +16,9 @@ use Carbon\Carbon;
 class StatistikLaporan
 {
   /**
-   * @param  int|null  $kelurahanId  bila diisi, statistik hanya mencakup laporan pada kelurahan tsb.
    * @return array<string,mixed> variabel siap-pakai untuk view statistik
    */
-  public static function compute(?int $kelurahanId = null): array
+  public static function compute(): array
   {
     $STATUS = HantuBanyuLaporanAdminController::STATUS;
     $JENIS = HantuBanyuLaporanAdminController::JENIS;
@@ -28,16 +27,13 @@ class StatistikLaporan
     // Urutan laporan (tanpa ORDER BY) sengaja tidak diubah: urutan kunci
     // by_ym/kecamatan/kelurahan di JSON chart mengikuti urutan baris ini.
     $laporans = HantuBanyuLaporan::with(['kecamatan:id,nama', 'kelurahan:id,nama'])
-      ->when($kelurahanId, fn($q) => $q->where('kelurahan_id', $kelurahanId))
       ->get(['id', 'kecamatan_id', 'kelurahan_id', 'created_at']);
 
     // Tindak lanjut hanya untuk laporan di atas (subquery, bukan daftar id
     // panjang; laporan terhapus tidak ikut), dimuat sebagai baris ringan
     // tanpa model Eloquent karena hanya dibaca untuk agregasi.
     $tlByLaporan = HantuBanyuLaporanTindakLanjut::query()
-      ->whereIn('laporan_id', HantuBanyuLaporan::query()
-        ->select('id')
-        ->when($kelurahanId, fn($q) => $q->where('kelurahan_id', $kelurahanId)))
+      ->whereIn('laporan_id', HantuBanyuLaporan::query()->select('id'))
       ->toBase()
       ->get(['laporan_id', 'status', 'jenis', 'created_at'])
       ->groupBy('laporan_id');
@@ -94,10 +90,7 @@ class StatistikLaporan
       ->sortDesc()
       ->values();
 
-    $kecamatanList = $kelurahanId
-      ? collect([optional(optional(Kelurahan::with('kecamatan')->find($kelurahanId))->kecamatan)->nama])
-        ->filter()->values()
-      : Kecamatan::orderBy('nama')->pluck('nama');
+    $kecamatanList = Kecamatan::orderBy('nama')->pluck('nama');
 
     // Daftar kelurahan per kecamatan (untuk dropdown + sumbu chart per-kelurahan).
     $kelurahanMap = Kelurahan::with('kecamatan')

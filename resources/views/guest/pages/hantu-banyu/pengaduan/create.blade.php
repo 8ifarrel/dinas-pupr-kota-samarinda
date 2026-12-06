@@ -291,13 +291,11 @@
                     </p>
                   </div>
 
-                  @if ($adalahAdmin)
                     <p class="text-sm text-gray-600 flex items-start gap-1.5">
-                      <i class="fa-solid fa-user-shield text-gray-500 mt-0.5"></i>
+                      <i class="fa-solid fa-circle-info text-gray-500 mt-0.5"></i>
                       <span>
-                        Anda masuk sebagai <b>{{ \App\Models\HantuBanyuLaporan::LABEL_ADMIN }}</b>, jadi dapat
-                        melapor atas nama kelurahan mana pun. Pilih kecamatan lebih dulu, lalu kelurahannya — titik
-                        lokasi tetap harus berada di dalam kelurahan yang dipilih.
+                        Pilih kecamatan lebih dulu, lalu kelurahannya — titik lokasi harus berada di dalam
+                        kelurahan yang dipilih.
                       </span>
                     </p>
 
@@ -341,49 +339,6 @@
                         <p class="text-xs text-red-600 mt-1 hidden" id="error_kelurahan_id"></p>
                       </div>
                     </div>
-                  @else
-                    <p class="text-sm text-gray-600 flex items-start gap-1.5">
-                      <i class="fa-solid fa-lock text-gray-500 mt-0.5"></i>
-                      <span>
-                        Kecamatan dan kelurahan terkunci sesuai akun Anda. Anda hanya dapat melaporkan lokasi
-                        yang berada di dalam <b>Kelurahan {{ optional($akunKelurahan)->nama ?? '-' }}</b>.
-                      </span>
-                    </p>
-
-                    <div class="flex flex-col md:flex-row gap-4">
-                      <div class="space-y-1 flex-1">
-                        <label for="laporan__kecamatan" class="block text-sm font-medium text-gray-900 required">
-                          Kecamatan
-                        </label>
-                        <select id="laporan__kecamatan"
-                          class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 bg-gray-100 cursor-not-allowed"
-                          disabled>
-                          <option selected>{{ optional($akunKecamatan)->nama ?? '-' }}</option>
-                        </select>
-                        <input type="hidden" name="kecamatan_id" value="{{ optional($akunKecamatan)->id }}">
-                        <p id="laporan__kecamatan-explanation" class="text-sm text-gray-500 dark:text-gray-400">
-                          Terkunci sesuai akun kelurahan Anda.
-                        </p>
-                        <p class="text-xs text-red-600 mt-1 hidden" id="error_kecamatan_id"></p>
-                      </div>
-
-                      <div class="space-y-1 flex-1">
-                        <label for="laporan__kelurahan" class="block text-sm font-medium text-gray-900 required">
-                          Kelurahan
-                        </label>
-                        <select id="laporan__kelurahan"
-                          class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 bg-gray-100 cursor-not-allowed"
-                          disabled>
-                          <option selected>{{ optional($akunKelurahan)->nama ?? '-' }}</option>
-                        </select>
-                        <input type="hidden" name="kelurahan_id" value="{{ optional($akunKelurahan)->id }}">
-                        <p id="laporan__kelurahan-explanation" class="text-sm text-gray-500 dark:text-gray-400">
-                          Terkunci sesuai akun kelurahan Anda.
-                        </p>
-                        <p class="text-xs text-red-600 mt-1 hidden" id="error_kelurahan_id"></p>
-                      </div>
-                    </div>
-                  @endif
 
                   <div class="space-y-1.5">
                     <label for="laporan__nama_jalan" class="block text-sm font-medium text-gray-900 required">
@@ -671,21 +626,13 @@
         });
       }
 
-      // Akun kelurahan: kecamatan & kelurahan terkunci ke wilayahnya sendiri
-      // (dropdown dinonaktifkan lewat markup, nilainya dikirim lewat hidden
-      // input). Admin UPTD: bebas memilih lewat dua dropdown yang saling
-      // berurutan - kelurahan disaring ulang tiap kali kecamatan berganti.
-      const LOKASI_TERKUNCI = {{ $adalahAdmin ? 'false' : 'true' }};
+      // Dua dropdown yang saling berurutan: kelurahan disaring ulang tiap
+      // kali kecamatan berganti.
       const kecSelect = document.getElementById('laporan__kecamatan');
       const kelSelect = document.getElementById('laporan__kelurahan');
       const namaJalanInput = document.getElementById('laporan__nama_jalan');
 
-      if (LOKASI_TERKUNCI) {
-        // Kelurahan sudah pasti terisi -> nama jalan boleh langsung diisi.
-        namaJalanInput.disabled = false;
-        namaJalanInput.classList.remove('disabled:bg-gray-100');
-        namaJalanInput.placeholder = 'Contoh: Insinyur Haji Juanda';
-      } else {
+      {
         const kelOptions = Array.from(kelSelect.querySelectorAll('option[data-kecamatan]'));
 
         // Inisialisasi: kelurahan dan nama jalan disabled
@@ -1039,7 +986,6 @@
       // dropdown kelurahan ikut disaring ulang (lihat kecSelect.addEventListener
       // di atas) sebelum selectKelurahanByName() mencari opsi kelurahannya.
       function selectKecamatanByName(name) {
-        if (LOKASI_TERKUNCI) return; // kecamatan sudah dikunci ke akun
         const kecSelect = document.getElementById('laporan__kecamatan');
         for (const opt of kecSelect.options) {
           if (opt.text.trim().toLowerCase() === name.trim().toLowerCase()) {
@@ -1052,7 +998,6 @@
       // Helper: pilih kelurahan berdasarkan nama. Harus dipanggil setelah
       // selectKecamatanByName() supaya opsi yang dicari sudah tersaring benar.
       function selectKelurahanByName(name) {
-        if (LOKASI_TERKUNCI) return; // kelurahan sudah dikunci ke akun
         const kelSelect = document.getElementById('laporan__kelurahan');
         for (const opt of kelSelect.options) {
           if (opt.text.trim().toLowerCase() === name.trim().toLowerCase()) {
@@ -1197,23 +1142,20 @@
           const detail = document.getElementById('laporan__detail_lokasi');
           const desk = document.getElementById('laporan__deskripsi');
 
-          // Kecamatan & kelurahan dikunci ke akun -> tidak divalidasi di klien.
-          if (!LOKASI_TERKUNCI) {
-            // Kecamatan validation - improved messaging
-            if (!kec.value || kec.selectedIndex === 0) {
-              showError(kec, 'Kecamatan wajib dipilih.');
-              valid = false;
-            } else {
-              clearError(kec);
-            }
+          // Kecamatan validation - improved messaging
+          if (!kec.value || kec.selectedIndex === 0) {
+            showError(kec, 'Kecamatan wajib dipilih.');
+            valid = false;
+          } else {
+            clearError(kec);
+          }
 
-            // Kelurahan validation - improved messaging
-            if (!kel.value || kel.selectedIndex === 0) {
-              showError(kel, 'Kelurahan wajib dipilih.');
-              valid = false;
-            } else {
-              clearError(kel);
-            }
+          // Kelurahan validation - improved messaging
+          if (!kel.value || kel.selectedIndex === 0) {
+            showError(kel, 'Kelurahan wajib dipilih.');
+            valid = false;
+          } else {
+            clearError(kel);
           }
 
           // Nama jalan

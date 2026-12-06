@@ -255,10 +255,6 @@
             <dd class="font-medium text-gray-900">{{ $laporan->pelapor->nama_lengkap ?? '-' }}</dd>
           </div>
           <div>
-            <dt class="text-gray-500">Asal Kelurahan</dt>
-            <dd class="font-medium text-gray-900">{{ optional($laporan->pelapor->kelurahanAsal)->nama ?? '-' }}</dd>
-          </div>
-          <div>
             <dt class="text-gray-500">Nomor Telepon</dt>
             <dd class="font-medium text-gray-900">{{ $laporan->pelapor->nomor_telepon ?? '-' }}</dd>
           </div>

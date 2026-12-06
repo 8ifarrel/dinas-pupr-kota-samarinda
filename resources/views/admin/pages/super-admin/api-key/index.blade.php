@@ -1,10 +1,10 @@
 {{--
-  Kerangka halaman daftar API Key, dipakai bersama oleh provider
-  "akun-kelurahan" dan "hantu-banyu" (Jalan Peduli sengaja punya
-  berkasnya sendiri, tidak ikut memakai kerangka ini).
+  Kerangka halaman daftar API Key, saat ini dipakai provider "hantu-banyu"
+  (Jalan Peduli sengaja punya berkasnya sendiri, tidak ikut memakai
+  kerangka ini).
 
   Variabel wajib dari controller:
-  - $provider          slug provider ('akun-kelurahan' atau 'hantu-banyu'),
+  - $provider          slug provider (mis. 'hantu-banyu'),
                         dipakai untuk menyusun nama route & endpoint API.
   - $page_title/$page_description  teks judul halaman (dari layout admin).
 

@@ -206,11 +206,6 @@
           <td>{{ $laporan->pelapor->nama_lengkap }}</td>
         </tr>
         <tr>
-          <td>Asal Kelurahan</td>
-          <td>:</td>
-          <td>{{ $kelurahan_akun ?? '-' }}</td>
-        </tr>
-        <tr>
           <td>Alamat</td>
           <td>:</td>
           <td>{{ $laporan->pelapor->alamat }}</td>

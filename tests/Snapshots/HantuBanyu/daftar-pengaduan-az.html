@@ -75,14 +75,14 @@
               </p>
             </div>
             <ul class="py-1 text-sm">
-                              
-                <li>
-                  <a href="http://localhost/e-panel/hantu-banyu" class="block px-4 py-2 hover:bg-gray-100">
-                    Buka E-Panel
-                  </a>
-                </li>
-                            <li>
-                <form method="POST" action="http://localhost/hantu-banyu/logout">
+              
+              <li>
+                <a href="http://localhost/e-panel/hantu-banyu" class="block px-4 py-2 hover:bg-gray-100">
+                  Buka E-Panel
+                </a>
+              </li>
+              <li>
+                <form method="POST" action="http://localhost/e-panel/logout">
                   <input type="hidden" name="_token" value="TOKEN" autocomplete="off">                  <button type="submit" class="w-full text-left block px-4 py-2 text-red-600 hover:bg-gray-100">
                     Logout
                   </button>
@@ -603,22 +603,6 @@
                     </div>
 
                     <div>
-                      <label for="pelapor_filter" class="block font-medium text-gray-700 mb-1">
-                        Pelapor
-                      </label>
-                      <select id="pelapor_filter" name="pelapor_filter"
-                        class="block w-full pl-3 pr-10 py-3 border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md shadow-sm text-base">
-                        <option value="" selected>Semua Pelapor</option>
-                        <option value="kelurahan" >
-                          Operator Kelurahan
-                        </option>
-                        <option value="admin" >
-                          Admin UPTD PSDI
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
                       <span class="block font-medium text-gray-700 mb-1">Tanggal Pengaduan</span>
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -787,10 +771,6 @@
                       class="px-1.5 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Jenis
                     </th>
-                    <th scope="col"
-                      class="px-1.5 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Pelapor
-                    </th>
                     <th scope="col" class="relative pl-1.5 pr-3 py-2 w-px whitespace-nowrap">
                       <span class="sr-only">Detail</span>
                     </th>
@@ -848,16 +828,6 @@
                           Darurat
                           
                           
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
@@ -926,16 +896,6 @@
                           
                         </span>
                       </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-slate-100 text-slate-700">
-                          <i
-                            class="fa-solid fa-building-user fa-xs"></i>
-                          Operator Kelurahan Air Putih
-                        </span>
-                      </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
                         <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0007"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
@@ -1000,16 +960,6 @@
                           
                           
                           
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-slate-100 text-slate-700">
-                          <i
-                            class="fa-solid fa-building-user fa-xs"></i>
-                          Operator Kelurahan Pelita
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
@@ -1078,16 +1028,6 @@
                           Rutin
                         </span>
                       </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-slate-100 text-slate-700">
-                          <i
-                            class="fa-solid fa-building-user fa-xs"></i>
-                          Operator Kelurahan Karang Asam Ulu
-                        </span>
-                      </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
                         <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0006"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
@@ -1152,16 +1092,6 @@
                           
                           
                           Rutin
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
@@ -1230,16 +1160,6 @@
                           
                         </span>
                       </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-slate-100 text-slate-700">
-                          <i
-                            class="fa-solid fa-building-user fa-xs"></i>
-                          Operator Kelurahan Karang Asam Ulu
-                        </span>
-                      </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
                         <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2025-0036"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
@@ -1304,16 +1224,6 @@
                           
                           Biasa
                           
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-slate-100 text-slate-700">
-                          <i
-                            class="fa-solid fa-building-user fa-xs"></i>
-                          Operator Kelurahan Sidodadi
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
@@ -1382,16 +1292,6 @@
                           
                         </span>
                       </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
-                        </span>
-                      </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
                         <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2026-0017"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
@@ -1458,16 +1358,6 @@
                           
                         </span>
                       </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-slate-100 text-slate-700">
-                          <i
-                            class="fa-solid fa-building-user fa-xs"></i>
-                          Operator Kelurahan Sidodadi
-                        </span>
-                      </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
                         <a href="http://localhost/hantu-banyu/pengaduan/lihat/HB-2025-0032"
                           class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition">
@@ -1532,16 +1422,6 @@
                           
                           Biasa
                           
-                        </span>
-                      </td>
-                      <td class="px-1.5 py-2">
-                        
-                        <span
-                          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap
-                          bg-amber-100 text-amber-800">
-                          <i
-                            class="fa-solid fa-user-shield fa-xs"></i>
-                          Admin UPTD PSDI
                         </span>
                       </td>
                       <td class="pl-1.5 pr-3 py-2 w-px whitespace-nowrap text-right text-sm font-medium">
@@ -1623,12 +1503,6 @@
                             Darurat
                             
                             
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
                           </dd>
 
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
@@ -1721,12 +1595,6 @@
                             
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-slate-700">
-                            Operator Kelurahan Air Putih
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             07 Agustus 2026<br>
@@ -1815,12 +1683,6 @@
                             
                             
                             
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-slate-700">
-                            Operator Kelurahan Pelita
                           </dd>
 
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
@@ -1913,12 +1775,6 @@
                             Rutin
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-slate-700">
-                            Operator Kelurahan Karang Asam Ulu
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             16 Agustus 2026<br>
@@ -2007,12 +1863,6 @@
                             
                             
                             Rutin
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
                           </dd>
 
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
@@ -2105,12 +1955,6 @@
                             
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-slate-700">
-                            Operator Kelurahan Karang Asam Ulu
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             19 November 2025<br>
@@ -2199,12 +2043,6 @@
                             
                             Biasa
                             
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-slate-700">
-                            Operator Kelurahan Sidodadi
                           </dd>
 
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
@@ -2297,12 +2135,6 @@
                             
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             09 Mei 2026<br>
@@ -2393,12 +2225,6 @@
                             
                           </dd>
 
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-slate-700">
-                            Operator Kelurahan Sidodadi
-                          </dd>
-
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>
                           <dd>
                             24 Desember 2025<br>
@@ -2487,12 +2313,6 @@
                             
                             Biasa
                             
-                          </dd>
-
-                          <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Pelapor</dt>
-                          <dd
-                            class="font-medium text-amber-800">
-                            Admin UPTD PSDI
                           </dd>
 
                           <dt class="text-gray-500 font-medium text-end pe-2 w-[55.16px]">Waktu Masuk</dt>

@@ -288,11 +288,6 @@
             <td>{{ $item->pelapor->nama_lengkap ?? '-' }}</td>
           </tr>
           <tr>
-            <td class="k">Asal Kelurahan</td>
-            <td class="s">:</td>
-            <td>{{ optional($item->pelapor->kelurahanAsal)->nama ?? '-' }}</td>
-          </tr>
-          <tr>
             <td class="k">Nomor Telepon</td>
             <td class="s">:</td>
             <td>{{ $item->pelapor->nomor_telepon ?? '-' }}</td>

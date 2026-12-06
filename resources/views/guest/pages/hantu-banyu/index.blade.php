@@ -46,9 +46,9 @@
             justify-center gap-3
           "
         >
-          {{-- Membuat laporan hanya untuk akun kelurahan dan admin unit
-               pengelola layanan ini; admin unit lain tetap bisa melihat
-               seluruh data lewat tombol-tombol di sebelahnya. --}}
+          {{-- Membuat laporan hanya untuk admin unit pengelola layanan ini;
+               pengunjung lain tetap bisa melihat seluruh data lewat
+               tombol-tombol di sebelahnya. --}}
           @if ($boleh_kelola)
             <a href="{{ route('guest.hantu-banyu.pengaduan.create') }}"
               class="inline-flex justify-center items-center px-4 py-2 3xl:py-3 3xl:px-6 text-sm 2xl:text-base font-semibold text-white rounded-lg bg-brand-blue hover:bg-brand-yellow hover:text-brand-blue shadow-lg transition">
@@ -143,9 +143,7 @@
   <section class="py-6 sm:py-8 lg:py-16 px-4 sm:px-6 lg:px-16">
     <div class="text-center space-y-1.5 pb-5 lg:pb-10">
       <h2 class="text-3xl lg:text-4xl font-bold">Statistik Pengaduan</h2>
-      {{-- Penegas wilayah yang sedang ditampilkan: satu kelurahan untuk akun
-           kelurahan, seluruh kota untuk admin UPTD. --}}
-      <p class="text-gray-500 text-base lg:text-lg">{{ $statistik_subjudul }}</p>
+      <p class="text-gray-500 text-base lg:text-lg">Seluruh Kelurahan Kota Samarinda</p>
     </div>
 
 {{--
@@ -273,11 +271,7 @@
     </div>
   </div>
 
-  {{-- ===================== Kecamatan (bar, bulan + tahun) =====================
-       Hanya untuk admin UPTD. Bagi akun kelurahan, grafik ini selalu berisi
-       satu batang saja (kecamatan tempat kelurahannya berada), jadi tidak
-       memberi informasi apa pun. --}}
-  @if ($tampilkan_kecamatan)
+  {{-- ===================== Kecamatan (bar, bulan + tahun) ===================== --}}
     <div class="bg-white rounded-lg shadow-lg border p-6 mt-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <div>
@@ -300,11 +294,9 @@
         </div>
       </div>
     </div>
-  @endif
 
   {{-- ===================== Sebaran per Kelurahan (bar, kecamatan + bulan + tahun)
-       Melengkapi tampilan admin supaya sama dengan statistik di E-Panel. --}}
-  @if ($tampilkan_kelurahan)
+       Sama dengan statistik di E-Panel. --}}
     <div class="bg-white rounded-lg shadow-lg border p-6 mt-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <div>
@@ -332,7 +324,6 @@
         </div>
       </div>
     </div>
-  @endif
 @endif
   </section>
 @endsection
